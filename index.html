@@ -611,6 +611,33 @@ body.dg-on,body.dg-on *{cursor:grabbing!important;user-select:none!important;-we
 .lcol .pi{color:transparent}.lcol.on .pi{background:var(--accent);color:#fff;border-color:var(--accent)}
 .mprops{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:6px}
 .mp{display:inline-flex;align-items:center;gap:5px;font-size:12px}.mp small{color:var(--muted);font-size:11px}
+
+/* editor enriquecido en tareas */
+.tbar{position:sticky;top:0;z-index:4;display:flex;flex-wrap:wrap;gap:2px;align-items:center;background:var(--panel);border:1px solid var(--line);border-bottom:none;border-radius:12px 12px 0 0;padding:5px}
+.ov.drawer .tbar{top:56px}
+.tbar button{font-size:12.5px;font-weight:600;padding:5px 8px;border-radius:7px;color:var(--text);min-width:28px}
+.tbar button:hover{background:var(--hover)}
+.tbar .fb-sep{width:1px;align-self:stretch;background:var(--line);margin:3px 4px}
+.tA{font-weight:800;border-bottom:3px solid #e5484d;line-height:1;padding:0 2px}
+.tH{font-weight:800;background:rgba(250,204,21,.55);border-radius:3px;padding:0 4px}
+.desc.deced{width:100%;min-height:220px;border:1px solid var(--line);border-radius:0 0 12px 12px;padding:14px 16px;background:var(--bg);outline:none;line-height:1.65;font-size:14.5px;transition:border-color .12s,box-shadow .12s;overflow-wrap:anywhere}
+.desc.deced:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accentSoft);background:var(--panel)}
+.desc.deced:empty:before{content:attr(data-ph);color:var(--muted)}
+.desc.deced h1{font-size:24px}.desc.deced h2{font-size:19px}.desc.deced h3{font-size:16.5px}
+.desc.deced h1,.desc.deced h2,.desc.deced h3{margin:.7em 0 .25em}.desc.deced>:first-child{margin-top:0}
+.desc.deced p{margin:0 0 .5em}
+.editor a,.desc.deced a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.colgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px}
+.pgpop .cg{flex-direction:column;gap:2px;align-items:center;padding:8px 4px;text-align:center}
+.cgA{font-weight:800;font-size:20px;line-height:1}.cgH{font-weight:800;font-size:16px;padding:2px 8px;border-radius:5px;color:var(--text)}
+.pgpop .cg small{font-size:11px}
+.lnk-url{font-size:12px;color:var(--muted);padding:0 10px 6px;word-break:break-all}
+/* pantalla completa */
+.ov.drawer.full{justify-content:center;background:var(--bg)}
+.ov.drawer.full .modal{max-width:none;width:100%;border-radius:0;border:none;box-shadow:none;padding:22px max(28px,calc((100vw - 980px)/2)) 60px}
+.ov.drawer.full .desc.deced{min-height:55vh;font-size:15.5px}
+.ov.drawer.full.anim .modal{animation:popIn .2s ease}
+@media (max-width:760px){.tbar{top:58px;overflow-x:auto;flex-wrap:nowrap}.tbar button{flex:none}.ov.drawer .mhead .btn.sm:not(.icon){padding:6px 8px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -709,7 +736,7 @@ function newProject(name,sample){
 }
 
 let S;
-const U={selT:new Set(),cmtDraft:{},cmtEdit:null,cmtEditVal:'',ms:[],q:'',f:'',sort:{k:'date',d:1},side:false,np:{type:'select'},pilColor:null,drag:null,lastView:null};
+const U={tFull:(()=>{try{return !!localStorage.getItem('cs-taskfull')}catch(e){return false}})(),selT:new Set(),cmtDraft:{},cmtEdit:null,cmtEditVal:'',ms:[],q:'',f:'',sort:{k:'date',d:1},side:false,np:{type:'select'},pilColor:null,drag:null,lastView:null};
 function norm(){
   if(!S||!Array.isArray(S.projects)||!S.projects.length){const p=newProject('Mi marca personal',true);S={projects:[p],cur:p.id,view:'overview',theme:'light'}}
   if(!S.projects.find(p=>p.id===S.cur))S.cur=S.projects[0].id;
@@ -744,7 +771,7 @@ function valText(t,p){const v=t.props[p.id];if(v==null||v===''||(Array.isArray(v
   return `<span title="${esc(v)}">${esc(String(v).slice(0,40))}</span>`}
 function filtered(){const p=P();const q=U.q.trim().toLowerCase();const f=U.f;
   return p.tasks.filter(t=>{
-    if(q&&!(t.title+' '+t.desc).toLowerCase().includes(q))return false;
+    if(q&&!(t.title+' '+(t.desc||'').replace(/<[^>]+>/g,' ')).toLowerCase().includes(q))return false;
     if(f){const [k,a,b]=f.split(':');
       if(k==='pil'&&t.pillar!==a)return false;
       if(k==='p'){const pr=prop(a);if(pr){const v=t.props[a];if(pr.type==='multi'?!(v||[]).includes(b):v!==b)return false}}}
@@ -940,14 +967,14 @@ function editor(t,x){const v=t.props[x.id];const a=`data-p="${x.id}"`;
   const ty={text:'text',number:'number',date:'date',url:'url'}[x.type]||'text';
   return `<input type="${ty}" id="tp_${x.id}" data-c="tProp" ${a} value="${esc(v==null?'':v)}" placeholder="Vacío" style="flex:1">${x.type==='url'&&v?`<a href="${esc(v)}" target="_blank" rel="noopener">abrir ↗</a>`:''}`}
 function mTask(m){const t=task(m.id);if(!t)return '';const p=P();const cp=pillar(t.pillar);
-  return `<div class="modal wide"><div class="mhead"><span>${esc(p.emoji)} ${esc(p.name)} · Contenido</span><div><button class="btn ghost sm danger" data-a="delTask" data-id="${t.id}">${ic('trash',14)}Eliminar</button><button class="btn ghost sm icon" data-a="closeM" title="Cerrar">${ic('x')}</button></div></div>
+  return `<div class="modal wide"><div class="mhead"><span>${esc(p.emoji)} ${esc(p.name)} · Contenido</span><div><button class="btn ghost sm hide-m" data-a="tFull" title="${U.tFull?'Salir de pantalla completa':'Abrir en pantalla completa'}">${U.tFull?'⤡ Reducir':'⤢ Pantalla completa'}</button><button class="btn ghost sm danger" data-a="delTask" data-id="${t.id}">${ic('trash',14)}Eliminar</button><button class="btn ghost sm icon" data-a="closeM" title="Cerrar">${ic('x')}</button></div></div>
   <input class="ttitle" id="tTitle" data-i="tTitle" value="${esc(t.title)}" placeholder="Título del contenido">
   <div class="props">
   <div class="prow"><div class="pk"><span>📅</span>Fecha de publicación</div><div class="pv"><input type="date" data-c="tDate" value="${esc(t.date)}"></div></div>
   <div class="prow"><div class="pk"><span>🧱</span>Pilar</div><div class="pv">${cp?`<span class="dot" style="--c:${cp.color}"></span>`:''}<select data-c="tPillar"><option value="">—</option>${p.pillars.map(x=>`<option value="${x.id}" ${t.pillar===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div></div>
   ${p.props.map(x=>`<div class="prow"><div class="pk"><span>${PTYPES[x.type].i}</span>${esc(x.name)}</div><div class="pv">${editor(t,x)}</div></div>`).join('')}
   <div class="propacts"><button class="btn sm" data-a="pushM" data-m="newprop">${ic('plus',14)}Añadir propiedad</button><button class="btn sm ghost" data-a="pushM" data-m="props">${ic('sliders',14)}Editar propiedades</button></div></div>
-  <div class="lbl">Descripción / guion</div><textarea class="desc" id="tDesc" data-i="tDesc" placeholder="Guion, ideas, copy, notas...">${esc(t.desc)}</textarea>
+  <div class="lbl">Descripción / guion</div>${tBar()}<div class="desc deced editor" id="tDescEd" contenteditable="true" data-i="tDescEd" data-ph="Guion, ideas, copy, notas...">${descHTML(t.desc)}</div>
   <div class="lbl">Checklist ${t.check.length?`<span class="tag">${t.check.filter(c=>c.d).length}/${t.check.length}</span>`:''}</div>
   ${t.check.map(c=>`<div class="chk ${c.d?'done':''}"><input type="checkbox" data-c="chkToggle" data-id="${c.id}" ${c.d?'checked':''}><span>${esc(c.t)}</span><button data-a="chkDel" data-id="${c.id}" title="Quitar">✕</button></div>`).join('')}
   <input class="inp" id="chkAdd" data-k="chkAdd" placeholder="+ Añade un paso y pulsa Enter" style="width:100%;margin-top:6px">
@@ -957,6 +984,8 @@ function mTask(m){const t=task(m.id);if(!t)return '';const p=P();const cp=pillar
     ${U.cmtEdit===c.id?`<textarea class="inp" id="cmtEditBox" data-i="cmtEditI">${esc(U.cmtEditVal)}</textarea><div class="cedit"><button class="btn ghost sm" data-a="cmtCancel">Cancelar</button><button class="btn pri sm" data-a="cmtSave" data-id="${c.id}">Guardar</button></div>`:`<div class="ct">${richText(c.t)}</div>`}</div></div>`).join('')}</div>`:''}
   <div class="cadd"><textarea class="inp" id="cmtNew" data-i="cmtNewI" placeholder="Escribe un comentario: feedback, ideas, cambios pendientes...">${esc(U.cmtDraft[t.id]||'')}</textarea>
    <div class="row"><span class="hint">Ctrl + Enter para enviar</span><button class="btn pri sm" data-a="cmtAdd">${ic('msg',14)}Comentar</button></div></div></div>`}
+function tBar(){const b=(c,l,v,ti)=>`<button data-a="fmt" data-cmd="${c}" ${v?`data-v="${v}"`:''} title="${ti||''}">${l}</button>`;
+  return `<div class="tbar">${b('formatBlock','H1','H1','Título')}${b('formatBlock','H2','H2','Subtítulo')}${b('formatBlock','H3','H3','Subtítulo pequeño')}${b('formatBlock','¶','P','Texto normal')}<button data-a="szMenu" title="Tamaño del texto">Aa ▾</button><span class="fb-sep"></span>${b('bold','<b>B</b>','','Negrita')}${b('italic','<i>I</i>','','Cursiva')}${b('underline','<u>U</u>','','Subrayado')}${b('strikeThrough','<s>S</s>','','Tachado')}<button data-a="colMenu" data-k="fore" title="Color del texto"><span class="tA">A</span></button><button data-a="colMenu" data-k="hi" title="Resaltar"><span class="tH">A</span></button><span class="fb-sep"></span>${b('insertUnorderedList','• Lista','','Lista')}${b('insertOrderedList','1.','','Lista numerada')}${b('formatBlock','❝ Cita','BLOCKQUOTE','Cita')}${b('createLink','🔗 Enlace','','Añadir enlace al texto seleccionado')}<button data-a="cleanSel" title="Quitar formato del texto seleccionado">⌫ Quitar formato</button></div>`}
 function fmtWhen(at){const d=new Date(at);const now=new Date();const diff=(now-d)/1000;
   if(diff<60)return 'ahora';if(diff<3600)return 'hace '+Math.floor(diff/60)+' min';
   const same=d.toDateString()===now.toDateString();const t=d.toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'});
@@ -995,8 +1024,8 @@ function renderModal(){const r=$('#modal-root');const m=U.ms[U.ms.length-1];if(!
   if(!html){U.ms.pop();return renderModal()}
   const a=document.activeElement;const id=a&&a.id&&r.contains(a)?a.id:null;let s1=null,s2=null;try{s1=a.selectionStart;s2=a.selectionEnd}catch(e){}
   const old=r.querySelector('.ov');const key=m.m+(m.id||'');const same=old&&old.dataset.k===key;const scr=same?old.scrollTop:0;
-  r.innerHTML=`<div class="ov ${m.m==='task'?'drawer':''} ${same?'':'anim'}" data-a="ovClick" data-k="${esc(key)}">${html}</div>`;r.querySelector('.ov').scrollTop=scr;
-  if(id){const n=document.getElementById(id);if(n){n.focus();try{if(s1!=null)n.setSelectionRange(s1,s2)}catch(e){}}}}
+  r.innerHTML=`<div class="ov ${m.m==='task'?'drawer':''} ${m.m==='task'&&U.tFull?'full':''} ${same?'':'anim'}" data-a="ovClick" data-k="${esc(key)}">${html}</div>`;r.querySelector('.ov').scrollTop=scr;
+  if(id){const n=document.getElementById(id);if(n){n.focus();try{if(s1!=null)n.setSelectionRange(s1,s2)}catch(e){}if(n.isContentEditable){const rr=document.createRange();rr.selectNodeContents(n);rr.collapse(false);const sl=getSelection();sl.removeAllRanges();sl.addRange(rr)}}}}
 function openM(m){U.ms.push(m);renderModal()}
 function closeM(){U.cmtEdit=null;const m=U.ms.pop();if(m&&m.m==='task'){const t=task(m.id);if(t&&!t.title.trim()){t.title='Sin título'}save();renderApp()}renderModal()}
 function blankTask(){const p=P();const t={id:uid(),title:'',desc:'',date:'',pillar:null,props:{},check:[],comments:[],created:Date.now()};const sp=prop(p.statusPropId);if(sp&&sp.options[0])t.props[sp.id]=sp.options[0].id;return t}
@@ -1326,7 +1355,18 @@ const A={
   openPage(el){S.pageId=el.dataset.id;S.view='page';U.side=false;navSave();renderApp()},
   pageIcon(){const g=page(S.pageId);const e=prompt('Emoji de la página',g.icon);if(e&&e.trim()){g.icon=e.trim().slice(0,4);save();renderApp()}},
   delPage(){if(!confirm('¿Eliminar esta página?'))return;P().pages=P().pages.filter(g=>g.id!==S.pageId);S.view='overview';save();renderApp()},
-  fmt(el){const c=el.dataset.cmd;let v=el.dataset.v||null;if(c==='createLink'){v=prompt('URL del enlace','https://');if(!v)return}if(c==='formatBlock')v='<'+v+'>';$('#pageBody').focus();document.execCommand(c,false,v);const g=page(S.pageId);g.content=$('#pageBody').innerHTML;g.updated=Date.now();save()},
+  fmt(el){if(el.closest('.tbar'))U.edKind='task';else if(el.closest('.fmtbar'))U.edKind='page';const e=pgEd();if(!e)return;const c=el.dataset.cmd;let v=el.dataset.v||null;const r=pgRange();if(!r){e.focus()}
+    if(c==='createLink'){const cur=r&&(r.startContainer.nodeType===1?r.startContainer:r.startContainer.parentNode).closest('a');v=prompt('Pega el enlace (URL)',cur?cur.getAttribute('href'):'https://');if(!v||v==='https://')return;if(!/^(https?:|mailto:|tel:)/i.test(v))v='https://'+v;pgRange();
+      if(cur){cur.setAttribute('href',v)}else if(!r||r.collapsed){document.execCommand('insertHTML',false,`<a href="${esc(v)}">${esc(v.replace(/^https?:\/\//,''))}</a>&nbsp;`)}else document.execCommand('createLink',false,v);
+      e.querySelectorAll('a').forEach(a=>{a.target='_blank';a.rel='noopener'});pgSave();return}
+    if(c==='formatBlock')v='<'+v+'>';document.execCommand(c,false,v);pgSave()},
+  colMenu(el){U.edKind=el.closest('.tbar')?'task':'page';const k=el.dataset.k;const fore=k==='fore';const list=fore?TXT_COL:HI_COL;
+    popOpen(el,`<div class="pgpop-h">${fore?'Color del texto':'Resaltar texto'}</div><div class="colgrid">${list.map(([c,l])=>`<button class="cg" data-a="colSet" data-k="${k}" data-c="${c}" title="${l}">${fore?`<span class="cgA" style="color:${c}">A</span>`:`<span class="cgH" style="background:${c}">A</span>`}<small>${l}</small></button>`).join('')}</div><div class="pgpop-sep"></div><button data-a="colSet" data-k="${k}" data-c=""><span class="pi">⌫</span><span><b>${fore?'Color normal':'Sin resaltado'}</b><small>Quita el color del texto seleccionado</small></span></button>`)},
+  colSet(el){popClose();const e=pgEd();if(!e)return;let r=pgRange();if(!r)return;if(r.collapsed){toast('Primero selecciona el texto');return}const k=el.dataset.k,c=el.dataset.c;
+    if(c){document.execCommand('styleWithCSS',false,true);document.execCommand(k==='fore'?'foreColor':'hiliteColor',false,c);document.execCommand('styleWithCSS',false,false)}
+    else{r=pgRange();const prop=k==='fore'?'color':'background-color';e.querySelectorAll('[style],font[color]').forEach(n=>{if(!r.intersectsNode(n))return;n.style.removeProperty(prop);if(k==='fore')n.removeAttribute('color');if(!n.getAttribute('style'))n.removeAttribute('style');if((n.tagName==='SPAN'||n.tagName==='FONT')&&!n.attributes.length)unwrap(n)})}
+    e.normalize();pgSave()},
+  tFull(){U.tFull=!U.tFull;try{localStorage.setItem('cs-taskfull',U.tFull?'1':'')}catch(e){}renderModal()},
   delRes(el){P().resources=P().resources.filter(r=>r.id!==el.dataset.id);save();renderApp()},
   resSave(){const t=$('#resT').value.trim(),u=$('#resU').value.trim();if(!t||!u){alert('Pon un título y un enlace.');return}P().resources.push({id:uid(),title:t,url:/^https?:/i.test(u)?u:'https://'+u,note:$('#resN').value.trim()});save();closeM();renderApp()},
   pMove(el){const a=P().props;const i=a.findIndex(x=>x.id===el.dataset.p);const j=i+(+el.dataset.d);if(i<0||j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];save();renderModal();renderApp()},
@@ -1372,6 +1412,7 @@ const C={
 const I={
   tTitle(el){T().title=el.value;save();renderApp()},
   tDesc(el){T().desc=el.value;save()},
+  tDescEd(el){const t=T();if(!t)return;t.desc=el.innerHTML;save()},
   cmtNewI(el){const t=T();if(t)U.cmtDraft[t.id]=el.value},
   cmtEditI(el){U.cmtEditVal=el.value},
   fq(el){U.q=el.value;renderApp()},
@@ -1423,9 +1464,10 @@ function blkHTML(t){const I=BLK_ITEM;
   if(t==='table')return blkWrap(t,`<div class="tbw">${ed('tb-ed','<table class="tb"><tbody><tr><th>Columna</th><th>Columna</th></tr><tr><td>Dato</td><td>Dato</td></tr><tr><td>Dato</td><td>Dato</td></tr></tbody></table>')}</div>`,`<button data-a="tbRow" data-d="1">+ Fila</button><button data-a="tbCol" data-d="1">+ Columna</button><button data-a="tbRow" data-d="-1" title="Quitar última fila">− Fila</button><button data-a="tbCol" data-d="-1" title="Quitar última columna">− Col.</button>`);
   if(t==='check')return blkWrap(t,`<div class="cks">${I.check('Primera tarea')}${I.check('Segunda tarea')}</div>`);
   return ''}
-const pgEd=()=>document.getElementById('pageBody');
-function pgSave(){const e=pgEd();if(!e)return;const g=page(S.pageId);if(!g)return;g.content=e.innerHTML;g.updated=Date.now();save()}
+const pgEd=()=>{if(U.edKind==='task'){const t=document.getElementById('tDescEd');if(t)return t}return document.getElementById('pageBody')};
+function pgSave(){const e=pgEd();if(!e)return;if(e.id==='tDescEd'){const t=T();if(t){t.desc=e.innerHTML;save()}return}const g=page(S.pageId);if(!g)return;g.content=e.innerHTML;g.updated=Date.now();save()}
 function topChild(n){const e=pgEd();if(!e||!n||!e.contains(n)||n===e)return null;while(n.parentNode!==e)n=n.parentNode;return n}
+document.addEventListener('focusin',e=>{const t=e.target;if(!t.closest)return;if(t.closest('#tDescEd'))U.edKind='task';else if(t.closest('#pageBody'))U.edKind='page'});
 document.addEventListener('selectionchange',()=>{const s=getSelection(),e=pgEd();if(e&&s.rangeCount&&e.contains(s.anchorNode))U.pgR=s.getRangeAt(0).cloneRange()});
 function pgRange(){const e=pgEd();const s=getSelection();if(s.rangeCount&&e&&e.contains(s.anchorNode))return s.getRangeAt(0);if(U.pgR&&e&&e.contains(U.pgR.startContainer)){s.removeAllRanges();s.addRange(U.pgR);return U.pgR}return null}
 function selectAll(n){const r=document.createRange();r.selectNodeContents(n);const s=getSelection();s.removeAllRanges();s.addRange(r);return r}
@@ -1477,7 +1519,7 @@ function cleanSel(){const e=pgEd();if(!e)return;let r=pgRange();if(!r)return;
   if(!touchesBlk){const inEd=(r.commonAncestorContainer.nodeType===1?r.commonAncestorContainer:r.commonAncestorContainer.parentNode).closest('.ed');
     if(!inEd)[...e.children].forEach(c=>{if(r.intersectsNode(c)&&/^(H1|H2|H3|H4|BLOCKQUOTE|PRE|DIV)$/.test(c.tagName)&&!c.classList.contains('blk')){const p=document.createElement('p');while(c.firstChild)p.appendChild(c.firstChild);c.replaceWith(p)}})}
   stripInline(e,r);e.normalize();pgSave()}
-function cleanAll(){const e=pgEd();if(!e)return;if(!confirm('¿Quitar todos los formatos y tamaños de esta página?\n\nLos textos se quedan; se quitan títulos, negritas, colores y tamaños. Las listas y los bloques visuales se mantienen.'))return;
+function cleanAll(){const e=pgEd();if(!e)return;if(!confirm('¿Quitar todos los formatos, colores y tamaños de este texto?\n\nLos textos se quedan; se quitan títulos, negritas, colores y tamaños. Las listas y los bloques visuales se mantienen.'))return;
   [...e.children].forEach(c=>{if(c.classList.contains('blk'))return;if(/^(H1|H2|H3|H4|H5|H6|BLOCKQUOTE|PRE|DIV)$/.test(c.tagName)){const p=document.createElement('p');while(c.firstChild)p.appendChild(c.firstChild);c.replaceWith(p)}});
   stripInline(e,null);e.querySelectorAll('.blk .ed [style]').forEach(n=>n.removeAttribute('style'));e.querySelectorAll('.blk .ed span,.blk .ed font').forEach(unwrap);e.normalize();pgSave();toast('Formato quitado')}
 /* pegar sin estilos raros */
@@ -1492,13 +1534,13 @@ function cleanPaste(html){const d=new DOMParser().parseFromString(html,'text/htm
 document.addEventListener('paste',ev=>{const e=pgEd();if(!e||!e.contains(ev.target))return;const cd=ev.clipboardData;if(!cd)return;ev.preventDefault();
   const html=cd.getData('text/html'),txt=cd.getData('text/plain');const inEd=ev.target.closest&&ev.target.closest('.ed');
   if(html&&!inEd)document.execCommand('insertHTML',false,cleanPaste(html));
-  else document.execCommand('insertText',false,txt||'');e.querySelectorAll('[style]').forEach(n=>{if(!n.closest('.blk'))n.removeAttribute('style')});pgSave()});
+  else document.execCommand('insertText',false,txt||'');e.querySelectorAll('[style]').forEach(n=>{if(n.closest('.blk'))return;['font-size','font-family','line-height','font-weight','letter-spacing'].forEach(k=>n.style.removeProperty(k));if(!n.getAttribute('style'))n.removeAttribute('style')});pgSave()});
 /* --- menus flotantes --- */
 function popClose(){const p=document.getElementById('pgpop');if(p)p.remove()}
 function popOpen(anchor,html){popClose();const p=document.createElement('div');p.id='pgpop';p.className='pgpop';p.innerHTML=html;document.body.appendChild(p);
   const r=anchor.getBoundingClientRect();const w=p.offsetWidth,h=p.offsetHeight;let x=Math.min(r.left,innerWidth-w-10);x=Math.max(10,x);let y=r.bottom+6;if(y+h>innerHeight-10)y=Math.max(10,r.top-h-6);p.style.left=x+'px';p.style.top=y+'px'}
 document.addEventListener('click',e=>{const p=document.getElementById('pgpop');if(p&&!p.contains(e.target)&&!e.target.closest('[data-a="blkMenu"],[data-a="szMenu"]'))popClose()},true);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')popClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('pgpop')){popClose();e.stopImmediatePropagation()}});
 document.addEventListener('mousedown',e=>{if(e.target.closest('.fmtbar button,.pgpop button,.blk-bar button,.blk-x,.acc-tg,.wh-chip'))e.preventDefault()});
 
 /* --- ordenar el texto suelto en parrafos para poder mover bloques entre lineas --- */
@@ -1543,7 +1585,7 @@ document.addEventListener('pointerdown',ev=>{const g=ev.target.closest('.blk-gri
   document.addEventListener('pointermove',dgMove,{passive:false});document.addEventListener('pointerup',dgEnd);document.addEventListener('pointercancel',dgEnd)});
 Object.assign(A,{
   blkMenu(el){popOpen(el,`<div class="pgpop-h">Insertar bloque visual</div>`+BLK_MENU.map(([t,i,l,d])=>`<button data-a="blkIns" data-t="${t}"><span class="pi">${i}</span><span><b>${l}</b><small>${d}</small></span></button>`).join(''))},
-  szMenu(el){popOpen(el,`<div class="pgpop-h">Tamaño del texto</div>`+[['s','Pequeño'],['n','Normal'],['l','Grande'],['xl','Muy grande']].map(([v,l])=>`<button data-a="szSet" data-v="${v}"><span class="pi sz-${v}">Aa</span><span><b>${l}</b>${v==='n'?'<small>Quita el tamaño que tenga</small>':''}</span></button>`).join('')+`<div class="pgpop-sep"></div><button data-a="cleanAll"><span class="pi">⌫</span><span><b>Quitar formato de toda la página</b><small>Títulos, negritas, colores y tamaños</small></span></button>`)},
+  szMenu(el){popOpen(el,`<div class="pgpop-h">Tamaño del texto</div>`+[['s','Pequeño'],['n','Normal'],['l','Grande'],['xl','Muy grande']].map(([v,l])=>`<button data-a="szSet" data-v="${v}"><span class="pi sz-${v}">Aa</span><span><b>${l}</b>${v==='n'?'<small>Quita el tamaño que tenga</small>':''}</span></button>`).join('')+`<div class="pgpop-sep"></div><button data-a="cleanAll"><span class="pi">⌫</span><span><b>Quitar formato de todo el texto</b><small>Títulos, negritas, colores y tamaños</small></span></button>`)},
   szSet(el){popClose();setSize(el.dataset.v)},
   cleanSel(){cleanSel()},
   cleanAll(){popClose();cleanAll()},
@@ -1576,11 +1618,24 @@ document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(
 document.addEventListener('input',e=>{const el=e.target.closest('[data-i]');if(el&&I[el.dataset.i])I[el.dataset.i](el,e)});
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){if(e.target.id==='cmtNew'){e.preventDefault();A.cmtAdd();return}if(e.target.id==='cmtEditBox'){e.preventDefault();A.cmtSave({dataset:{id:U.cmtEdit}});return}}
+  if(e.key==='Escape'&&document.getElementById('pgpop')){popClose();return}
   if(e.key==='Escape'&&U.cmtEdit){U.cmtEdit=null;renderModal();return}
   if(e.key==='Escape'&&U.ms.length){closeM();return}
   if(e.key==='Escape'&&U.selT.size){U.selT.clear();renderApp();return}
   if(e.key==='Enter'&&!e.isComposing){const el=e.target.closest&&e.target.closest('[data-k]');if(el&&K[el.dataset.k]){e.preventDefault();K[el.dataset.k](el)}}});
-document.addEventListener('mousedown',e=>{if(e.target.closest('[data-a="fmt"]'))e.preventDefault()});
+document.addEventListener('mousedown',e=>{if(e.target.closest('[data-a="fmt"],[data-a="colMenu"],.tbar button'))e.preventDefault()});
+const TXT_COL=[['#e5484d','Rojo'],['#f97316','Naranja'],['#d4a106','Amarillo'],['#10b981','Verde'],['#0ea5e9','Celeste'],['#3b82f6','Azul'],['#8b5cf6','Morado'],['#ec4899','Rosa'],['#94a3b8','Gris']];
+const HI_COL=[['rgba(250,204,21,.38)','Amarillo'],['rgba(74,222,128,.32)','Verde'],['rgba(56,189,248,.30)','Celeste'],['rgba(167,139,250,.34)','Morado'],['rgba(244,114,182,.32)','Rosa'],['rgba(251,146,60,.34)','Naranja'],['rgba(248,113,113,.32)','Rojo'],['rgba(148,163,184,.32)','Gris']];
+function descHTML(d){d=d||'';if(/<(p|br|div|h[1-6]|b|i|u|s|ul|ol|li|blockquote|a|span|strong|em|font|mark)\b/i.test(d))return d;return d?richText(d):''}
+/* clic en un enlace dentro del editor: abrir, editar o quitar */
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('#tDescEd a,#pageBody a');if(!a||a.closest('.blk-bar'))return;e.preventDefault();e.stopPropagation();
+  if(e.ctrlKey||e.metaKey){window.open(a.href,'_blank','noopener');return}
+  U.edKind=a.closest('#tDescEd')?'task':'page';U.linkEl=a;const h=a.getAttribute('href')||'';
+  popOpen(a,`<div class="pgpop-h">Enlace</div><div class="lnk-url">${esc(h)}</div><button data-a="lnkOpen"><span class="pi">↗</span><span><b>Abrir enlace</b><small>En una pestaña nueva (o Ctrl + clic)</small></span></button><button data-a="lnkEdit"><span class="pi">✎</span><span><b>Editar enlace</b></span></button><button data-a="lnkDel"><span class="pi">⌫</span><span><b>Quitar enlace</b><small>Deja solo el texto</small></span></button>`)},true);
+Object.assign(A,{
+  lnkOpen(){popClose();if(U.linkEl)window.open(U.linkEl.href,'_blank','noopener')},
+  lnkEdit(){popClose();const a=U.linkEl;if(!a)return;let v=prompt('Pega el enlace (URL)',a.getAttribute('href'));if(!v)return;if(!/^(https?:|mailto:|tel:)/i.test(v))v='https://'+v;a.setAttribute('href',v);pgSave()},
+  lnkDel(){popClose();const a=U.linkEl;if(!a)return;unwrap(a);pgSave()}});
 document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('[data-drag]');if(!c)return;U.drag=c.dataset.drag;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',U.drag);const many=U.selT.has(U.drag)&&U.selT.size>1;
   if(many){const g=document.createElement('div');g.className='dragcount';g.textContent=U.selT.size+' contenidos';document.body.appendChild(g);try{e.dataTransfer.setDragImage(g,20,20)}catch(_){}setTimeout(()=>g.remove(),0)}
   setTimeout(()=>{c.classList.add('dragging');if(many)document.querySelectorAll('.tcard.sel').forEach(x=>x.classList.add('dragging'))},0)});
