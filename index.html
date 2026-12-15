@@ -638,6 +638,67 @@ body.dg-on,body.dg-on *{cursor:grabbing!important;user-select:none!important;-we
 .ov.drawer.full .desc.deced{min-height:55vh;font-size:15.5px}
 .ov.drawer.full.anim .modal{animation:popIn .2s ease}
 @media (max-width:760px){.tbar{top:58px;overflow-x:auto;flex-wrap:nowrap}.tbar button{flex:none}.ov.drawer .mhead .btn.sm:not(.icon){padding:6px 8px;font-size:12px}}
+/* ---------- Visión ---------- */
+.vis{--vt:#f5efe9;--vm:#a89c93;--vl:rgba(255,255,255,.08);--vp:rgba(255,255,255,.045);color:var(--vt);background:radial-gradient(760px 420px at 85% -120px,rgba(255,110,20,.30),transparent 70%),radial-gradient(520px 340px at -10% 35%,rgba(255,122,26,.10),transparent 70%),#0f0b08;border-radius:30px;padding:30px;margin:-6px -6px 0;min-height:calc(100% + 12px);font-family:Inter,system-ui,sans-serif}
+.vis h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:500;font-size:15px;margin:0;letter-spacing:-.1px;color:var(--vt)}
+.vis .vmut{color:var(--vm);font-size:12.5px}
+.vis .vnote{margin:2px 0 12px}
+.vprev{display:flex;gap:8px;align-items:center;background:rgba(255,140,40,.14);border:1px solid rgba(255,140,40,.35);color:#ffc89a;border-radius:16px;padding:10px 14px;margin-bottom:18px;font-size:13px}
+.vtop{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px;align-items:stretch;margin-bottom:26px}
+.vhero{padding:8px 4px}
+.vkick{color:#ff9a4d;font-size:13px;font-weight:600;text-transform:capitalize;letter-spacing:.2px}
+.vn{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:300;font-size:clamp(28px,4.1vw,48px);line-height:1.08;letter-spacing:-1.4px;margin:10px 0 12px;cursor:pointer;color:var(--vt)}
+.vph{color:var(--vm)}
+.vwhy{color:#d8cbc1;font-size:15px;line-height:1.5;margin:0 0 16px;max-width:620px}
+.vglass{background:var(--vp);border:1px solid var(--vl);border-radius:26px;padding:20px 22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 50px -28px rgba(0,0,0,.8)}
+.vrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.vbtn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:99px;border:1px solid var(--vl);background:rgba(255,255,255,.07);color:var(--vt);font-weight:600;font-size:13px;cursor:pointer;backdrop-filter:blur(10px);transition:background .15s,transform .15s}
+.vbtn:hover{background:rgba(255,255,255,.12)}.vbtn:active{transform:scale(.97)}
+.vbtn.sm{padding:6px 12px;font-size:12.5px}
+.vbtn.pri{background:linear-gradient(135deg,#ff5a0a,#ff9a3c);border-color:transparent;color:#1a0d04;width:100%;justify-content:center;margin-top:14px}
+.vlbl{font-size:12.5px;color:var(--vm);margin:12px 0 6px}
+.vinp{width:100%;padding:10px 14px;border-radius:14px;border:1px solid var(--vl);background:rgba(0,0,0,.25);color:var(--vt);outline:none;font-size:14px}
+.vinp:focus{border-color:rgba(255,140,40,.6);box-shadow:0 0 0 3px rgba(255,120,30,.15)}
+select.vinp{width:auto;max-width:42%}
+.vinp option{color:#111}
+.ven{display:flex;gap:8px}.ven button{width:40px;height:40px;border-radius:50%;border:1px solid var(--vl);background:rgba(255,255,255,.05);color:var(--vt);font-weight:600;cursor:pointer}
+.ven button.on{background:linear-gradient(135deg,#ff5a0a,#ffb04d);color:#1a0d04;border-color:transparent;box-shadow:0 0 18px rgba(255,120,30,.45)}
+.vstreak{font-size:12.5px;color:#ffb27a;font-weight:600;white-space:nowrap}
+.vcheck.done p{margin:6px 0;font-size:13.5px;line-height:1.45}
+.vsec{margin-bottom:26px}.vsech{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.vsech h3{font-size:20px;font-weight:300;letter-spacing:-.4px}
+.vcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.vcol{display:flex;flex-direction:column;gap:10px}
+.vhz{font-size:11.5px;text-transform:uppercase;letter-spacing:1.4px;color:#ff9a4d;font-weight:700}
+.vgoal{background:var(--vp);border:1px solid var(--vl);border-radius:22px;padding:16px 18px;cursor:pointer;transition:border-color .15s,transform .15s}
+.vgoal:hover{border-color:rgba(255,140,40,.45);transform:translateY(-1px)}
+.vgt{font-size:15px;font-weight:500;line-height:1.3;margin-bottom:8px}
+.vempty{border:1px dashed var(--vl);background:transparent;color:var(--vm);border-radius:22px;padding:16px;text-align:left;cursor:pointer;font-size:13px}
+.vbar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 8px}
+.vbar.thin{height:5px;margin:8px 0 10px}
+.vbar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff4d00,#ff8a2a 55%,#ffd28a);box-shadow:0 0 14px rgba(255,120,30,.55);transition:width .5s}
+.vmeta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:var(--vm)}
+.vdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:-6px;background:#7c736d}
+.vdot.ok{background:#3ddc84;box-shadow:0 0 8px #3ddc84}.vdot.warn{background:#ffb020;box-shadow:0 0 8px #ffb020}.vdot.bad{background:#ff5a4e;box-shadow:0 0 8px #ff5a4e}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.vmet{cursor:pointer}.vml{font-size:13px;color:var(--vm)}
+.vmv{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:34px;font-weight:300;letter-spacing:-1px;margin-top:4px}
+.vmv small{font-size:14px;color:var(--vm);letter-spacing:0}
+.vgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
+.vstep{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--vl)}
+.vstep:first-of-type{border-top:0}.vstep.done .vsx>div:first-child{text-decoration:line-through;color:var(--vm)}
+.vsx{flex:1;min-width:0;font-size:14px}
+.vck{width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,140,40,.6);background:transparent;color:#1a0d04;display:grid;place-items:center;cursor:pointer;flex:none}
+.vstep.done .vck{background:linear-gradient(135deg,#ff5a0a,#ffb04d);border-color:transparent}
+.vx{background:transparent;border:0;color:var(--vm);cursor:pointer;padding:2px;opacity:.6}.vx:hover{opacity:1}
+.vadd{display:flex;gap:8px;margin-top:12px;align-items:center}.vadd .vbtn{padding:9px 12px}
+.vbig{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:40px;font-weight:300;letter-spacing:-1px;margin-bottom:10px}
+.vbig small{font-size:13.5px;color:var(--vm);letter-spacing:0}
+.vtask{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--vl);cursor:pointer;font-size:13.5px}
+.vtask:hover span:first-child{color:#ffb27a}
+.vwin{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--vl);font-size:13.5px}
+.vwin:first-of-type{border-top:0}
+@media (max-width:760px){.vis{padding:20px 16px;border-radius:24px;margin:-4px -4px 0}.vtop{grid-template-columns:1fr}.vcols{grid-template-columns:1fr}.vn{font-size:30px}select.vinp{max-width:38%}}
 </style>
 </head>
 <body>
@@ -662,7 +723,7 @@ const fmtD=s=>s?parseD(s).toLocaleDateString('es',{day:'numeric',month:'short'})
 const byDate=(a,b)=>(a.date||'9999').localeCompare(b.date||'9999');
 const nextColor=arr=>COLORS[arr.length%COLORS.length];
 const PTYPES={select:{l:'Selección',i:'◉'},multi:{l:'Etiquetas múltiples',i:'☰'},text:{l:'Texto',i:'T'},number:{l:'Número',i:'#'},date:{l:'Fecha',i:'📅'},check:{l:'Casilla',i:'☑'},url:{l:'Enlace',i:'🔗'}};
-const VIEWS=[['overview','Overview','home'],['board','Board','board'],['list','Lista','list'],['calendar','Calendario','cal'],['published','Publicados','check'],['dashboard','Dashboard','chart'],['pillars','Pilares','layers']];
+const VIEWS=[['vision','Visión','sparkle'],['overview','Overview','home'],['board','Board','board'],['list','Lista','list'],['calendar','Calendario','cal'],['published','Publicados','check'],['dashboard','Dashboard','chart'],['pillars','Pilares','layers']];
 const ICONS={
  home:'<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>',
  board:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 7v7M12 7v4M16 7v9"/>',
@@ -742,6 +803,7 @@ function norm(){
   if(!S.projects.find(p=>p.id===S.cur))S.cur=S.projects[0].id;
   if(!S.cal){const d=new Date();S.cal={y:d.getFullYear(),m:d.getMonth()}}
   S.projects.forEach(p=>{p.props=p.props||[];p.pillars=p.pillars||[];p.tasks=p.tasks||[];p.pages=p.pages||[];p.resources=p.resources||[];p.tasks.forEach(t=>{t.props=t.props||{};t.check=t.check||[];t.comments=t.comments||[];t.desc=t.desc||'';t.title=t.title||''})});
+  visNorm();
 }
 function save(){if(!S)return;S.rev=Date.now();saveLocal();schedulePush()}
 const P=()=>S.projects.find(p=>p.id===S.cur)||S.projects[0];
@@ -787,6 +849,7 @@ const wide=()=>innerWidth>860;
 function sidebar(){const p=P();
   return `<aside class="side ${U.side?'open':''} ${S.sideHidden?'hid':''}">
   <div class="brand"><div class="logo">${ic('sparkle',17)}</div><div>Content Studio<small>Instagram · YouTube · Stories</small></div><button class="sclose" data-a="sideClose" title="Cerrar barra lateral" aria-label="Cerrar barra lateral">${ic(wide()?'chevL':'x')}</button></div>
+  <button class="sitem ${S.view==='vision'?'on':''}" data-a="nav" data-v="vision"><span class="ic">${ic('sparkle',14)}</span><span class="tx">Mi visión</span></button>
   <div class="slabel">Proyectos <button data-a="newProj" title="Nuevo proyecto">${ic('plus',14)}</button></div>
   ${S.projects.map(x=>`<button class="sitem ${x.id===p.id?'on':''}" data-a="proj" data-id="${x.id}"><span class="ic">${esc(x.emoji)}</span><span class="tx">${esc(x.name)}</span></button>`).join('')}
   <div class="slabel m-only">Vistas</div>
@@ -945,11 +1008,11 @@ function renderApp(){
   document.documentElement.dataset.theme=['dark','brand'].includes(S.theme)?S.theme:'light';
   const app=$('#app');const a=document.activeElement;const id=a&&a.id&&app.contains(a)?a.id:null;let s1=null,s2=null;try{s1=a.selectionStart;s2=a.selectionEnd}catch(e){}
   const vw=$('#view');const st=vw?vw.scrollTop:0;const bd=$('.board');const sl=bd?bd.scrollLeft:0;const same=U.lastView===S.view+(S.view==='page'?S.pageId:'');
-  const m=isM();const V={overview:vOverview,board:vBoard,list:m?vListM:vList,calendar:m?vCalM:vCal,published:vPub,dashboard:vDash,pillars:vPillars,page:vPage}[S.view]||vOverview;
+  const m=isM();const V={vision:vVision,overview:vOverview,board:vBoard,list:m?vListM:vList,calendar:m?vCalM:vCal,published:vPub,dashboard:vDash,pillars:vPillars,page:vPage}[S.view]||vOverview;
   const body=V();
-  const bn=[['overview','Inicio','home'],['board','Board','board'],['calendar','Calendario','cal'],['list','Lista','list']];
+  const bn=[['vision','Visión','sparkle'],['overview','Inicio','home'],['board','Board','board'],['calendar','Calendario','cal']];
   app.innerHTML=sidebar()+`<main>${header()}<div class="view${same?'':' anim'}" id="view">${body}</div></main>
-  <nav class="bnav">${bn.map(([v,l,i])=>`<button class="${S.view===v?'on':''}" data-a="nav" data-v="${v}">${ic(i)}${l}</button>`).join('')}<button class="${['dashboard','pillars','page'].includes(S.view)||U.side?'on':''}" data-a="burger">${ic('more')}Más</button></nav>
+  <nav class="bnav">${bn.map(([v,l,i])=>`<button class="${S.view===v?'on':''}" data-a="nav" data-v="${v}">${ic(i)}${l}</button>`).join('')}<button class="${['list','dashboard','pillars','page','published'].includes(S.view)||U.side?'on':''}" data-a="burger">${ic('more')}Más</button></nav>
   ${S.view==='page'?'':`<button class="fab" data-a="newTask" title="Nuevo contenido">${ic('plus')}</button>`}${bulkBar()}`;
   const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content={dark:'#0d0e12',brand:'#0B1F1C'}[S.theme]||'#f4f4f7';
   const bdn=$('.board');if(bdn&&m){bdn.onscroll=()=>{const cs=bdn.querySelectorAll('.col');let i=0,best=1e9;cs.forEach((c,j)=>{const d=Math.abs(c.offsetLeft-bdn.scrollLeft-14);if(d<best){best=d;i=j}});if(i!==U.colI){U.colI=i;document.querySelectorAll('.colnav button').forEach((b,j)=>b.classList.toggle('on',j===i))}}}
@@ -972,6 +1035,7 @@ function mTask(m){const t=task(m.id);if(!t)return '';const p=P();const cp=pillar
   <div class="props">
   <div class="prow"><div class="pk"><span>📅</span>Fecha de publicación</div><div class="pv"><input type="date" data-c="tDate" value="${esc(t.date)}"></div></div>
   <div class="prow"><div class="pk"><span>🧱</span>Pilar</div><div class="pv">${cp?`<span class="dot" style="--c:${cp.color}"></span>`:''}<select data-c="tPillar"><option value="">—</option>${p.pillars.map(x=>`<option value="${x.id}" ${t.pillar===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select></div></div>
+  <div class="prow"><div class="pk"><span>🎯</span>Meta</div><div class="pv"><select data-c="tGoal"><option value="">—</option>${((S.vision||{}).goals||[]).map(g=>`<option value="${g.id}" ${t.goal===g.id?'selected':''}>${esc(g.title)}</option>`).join('')}</select></div></div>
   ${p.props.map(x=>`<div class="prow"><div class="pk"><span>${PTYPES[x.type].i}</span>${esc(x.name)}</div><div class="pv">${editor(t,x)}</div></div>`).join('')}
   <div class="propacts"><button class="btn sm" data-a="pushM" data-m="newprop">${ic('plus',14)}Añadir propiedad</button><button class="btn sm ghost" data-a="pushM" data-m="props">${ic('sliders',14)}Editar propiedades</button></div></div>
   <div class="lbl">Descripción / guion</div>${tBar()}<div class="desc deced editor" id="tDescEd" contenteditable="true" data-i="tDescEd" data-ph="Guion, ideas, copy, notas...">${descHTML(t.desc)}</div>
@@ -1020,7 +1084,7 @@ function mRes(){return `<div class="modal"><div class="mhead"><h3>Añadir recurs
   <div class="field"><label>Nota (opcional)</label><input class="inp" id="resN"></div>
   <div class="mfoot"><span></span><button class="btn pri" data-a="resSave">Guardar</button></div></div>`}
 function renderModal(){const r=$('#modal-root');const m=U.ms[U.ms.length-1];if(!m){r.innerHTML='';return}
-  const f={task:mTask,props:mProps,newprop:mNewProp,pillar:mPillar,res:mRes,asana:mAsana,sync:mSync}[m.m];const html=f?f(m):'';
+  const f={vis:mVis,goal:mGoal,metric:mMetric,task:mTask,props:mProps,newprop:mNewProp,pillar:mPillar,res:mRes,asana:mAsana,sync:mSync}[m.m];const html=f?f(m):'';
   if(!html){U.ms.pop();return renderModal()}
   const a=document.activeElement;const id=a&&a.id&&r.contains(a)?a.id:null;let s1=null,s2=null;try{s1=a.selectionStart;s2=a.selectionEnd}catch(e){}
   const old=r.querySelector('.ov');const key=m.m+(m.id||'');const same=old&&old.dataset.k===key;const scr=same?old.scrollTop:0;
@@ -1183,15 +1247,15 @@ let DKEY=null;
 const validCfg=c=>!!(c&&/^https:\/\/.+\.supabase\.co\/?$/i.test(c.url||'')&&String(c.key||'').length>=30);
 function sbCfg(){const g=window.CS_CONFIG;if(validCfg(g))return {url:g.url.replace(/\/$/,''),key:g.key,fixed:true};try{const c=JSON.parse(localStorage.getItem(SKEY));return validCfg(c)?c:null}catch(e){return null}}
 function sbSaveCfg(c){try{c?localStorage.setItem(SKEY,JSON.stringify(c)):localStorage.removeItem(SKEY)}catch(e){}}
-const SYNC_UI={off:['#94a3b8','Sin conexión a la nube'],ok:['#10b981','Guardado en la nube'],busy:['#f59e0b','Guardando…'],err:['#ef4444','Error al guardar'],offline:['#94a3b8','Sin conexión']};
+const SYNC_UI={preview:['#f97316','Vista previa: no se guarda en la nube'],off:['#94a3b8','Sin conexión a la nube'],ok:['#10b981','Guardado en la nube'],busy:['#f59e0b','Guardando…'],err:['#ef4444','Error al guardar'],offline:['#94a3b8','Sin conexión']};
 function syncPill(){const [c,l]=SYNC_UI[SB.st]||SYNC_UI.off;return `<button class="sync ${SB.st==='busy'?'busy':''}" data-a="pushM" data-m="sync" title="${esc(SB.msg||l)}"><span class="sd" style="--sc:${c}"></span><span class="sl">${l}</span></button>`}
-function setSync(st,msg){SB.st=st;SB.msg=msg||'';if(st==='ok')SB.last=Date.now();const [c,l]=SYNC_UI[st]||SYNC_UI.off;
+function setSync(st,msg){if(PREVIEW&&(st==='ok'||st==='busy'||st==='err'))st='preview';SB.st=st;SB.msg=msg||'';if(st==='ok')SB.last=Date.now();const [c,l]=SYNC_UI[st]||SYNC_UI.off;
   document.querySelectorAll('.sync').forEach(b=>{b.classList.toggle('busy',st==='busy');b.title=msg||l;const d=b.querySelector('.sd');if(d)d.style.setProperty('--sc',c);const t=b.querySelector('.sl');if(t)t.textContent=l})}
 function loadSBLib(){return new Promise((res,rej)=>{if(window.supabase&&window.supabase.createClient)return res();const s=document.createElement('script');s.src=SB_URL_JS;s.onload=()=>res();s.onerror=()=>rej(new Error('No se pudo conectar. Revisa tu conexión a internet.'));document.head.appendChild(s)})}
 async function sbClient(cfg){if(SB.client)return SB.client;await loadSBLib();
   SB.client=window.supabase.createClient(cfg.url,cfg.key,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:KEY+'-auth'}});SB.cfg=cfg;return SB.client}
 async function sbFetch(){const {data,error}=await SB.client.from('content_studio').select('data,updated_at').eq('user_id',SB.user.id).maybeSingle();if(error)throw error;return data}
-async function sbPush(){if(!SB.client||!SB.user||!S)return;clearTimeout(SB.timer);SB.timer=null;
+async function sbPush(){if(!SB.client||!SB.user||!S)return;if(PREVIEW){clearTimeout(SB.timer);SB.timer=null;setSync('preview');return}clearTimeout(SB.timer);SB.timer=null;
   if(!navigator.onLine){setSync('offline','Se guardará en la nube cuando vuelvas a tener conexión');return}
   setSync('busy');const snap=JSON.parse(JSON.stringify(S));const uid=SB.user.id;
   const run=SB.client.from('content_studio').upsert({user_id:uid,data:snap,updated_at:new Date().toISOString()});
@@ -1253,16 +1317,16 @@ function authErr(e){const m=String((e&&e.message)||e);
 const val=id=>{const n=document.getElementById(id);return n?n.value.trim():''};
 async function authRun(fn){const A=U.auth;const pw={pass:val('auPass'),pass2:val('auPass2')};A.form={name:val('auName')||(A.form||{}).name,email:val('auEmail')||(A.form||{}).email,url:val('stUrl'),key:val('stKey')};A.msg=null;A.busy=true;drawAuth();
   try{await fn(pw)}catch(e){A.busy=false;A.msg=['err',authErr(e)];if(U.auth.mode!=='app')drawAuth()}}
-async function enterApp(user){SB.user=user;DKEY=KEY+':'+user.id;U.auth={mode:'app'};
+async function enterApp(user){SB.user=user;DKEY=KEY+':'+user.id;U.auth={mode:'app'};const fresh=(()=>{try{return !sessionStorage.getItem(KEY+'-nav')}catch(e){return false}})();
   let local=null;try{local=JSON.parse(localStorage.getItem(DKEY))}catch(e){}
-  if(local&&Array.isArray(local.projects)){S=local;navRestore();norm();S.userName=userName(user);renderApp()}
+  if(local&&Array.isArray(local.projects)){S=local;navRestore();norm();S.userName=userName(user);if(fresh)S.view='vision';renderApp()}
   else{S=null;renderAuth('loading')}
   try{const d=await sbFetch();
     if(d&&d.data&&Array.isArray(d.data.projects)){if(!S||(+d.data.rev||0)>(+S.rev||0)){const n=S?navSnap():null;S=d.data;if(n)Object.assign(S,n);else navRestore();norm()}}
     else if(!S){let legacy=null;try{legacy=JSON.parse(localStorage.getItem(KEY))}catch(e){}
       if(legacy&&Array.isArray(legacy.projects)&&legacy.projects.length&&confirm('Encontramos contenido guardado en este navegador de antes de usar cuentas.\n\n¿Quieres pasarlo a tu cuenta?')){S=legacy;norm();try{localStorage.removeItem(KEY)}catch(e){}}
       else{S=null;norm()}}
-    S.userName=userName(user);if(!S.rev)S.rev=Date.now();saveLocal();U.auth={mode:'app'};renderApp();
+    S.userName=userName(user);if(fresh)S.view='vision';if(!S.rev)S.rev=Date.now();saveLocal();U.auth={mode:'app'};renderApp();
     if(!d||(+S.rev||0)>(+((d.data||{}).rev)||0))await sbPush();else setSync('ok')}
   catch(e){if(!S){renderAuth('login',['err','No pudimos cargar tus datos: '+authErr(e)]);return}setSync(navigator.onLine?'err':'offline',authErr(e))}}
 async function boot(){U.auth={mode:'loading'};renderAuth('loading');const cfg=sbCfg();if(!cfg){renderAuth('setup');return}
@@ -1677,6 +1741,138 @@ document.addEventListener('touchend',e=>{if(!TD)return;if(TD.active)e.preventDef
 document.addEventListener('touchcancel',()=>tdEnd(false));
 document.addEventListener('contextmenu',e=>{if(TD&&TD.active)e.preventDefault()});
 let lastM=isM();window.addEventListener('resize',()=>{const m=isM();if(m!==lastM){lastM=m;U.side=false;renderApp()}});
+
+/* ---------- Visión: metas, camino y avance ---------- */
+const PROD_HOSTS=['contentstudio-seven.vercel.app','localhost','127.0.0.1'];
+const PREVIEW=!PROD_HOSTS.includes(location.hostname)&&/^https?:$/.test(location.protocol);
+const HZ=[['3y','3 años'],['1y','1 año'],['90d','90 días']];
+function visSeed(){const g=(title,horizon,start,end)=>({id:uid(),title,horizon,start:start||'',end:end||'',projectId:''});
+  const g90=g('Plan de 90 días: vender el Kit Inicial con mi marca personal','90d','2026-12-13','2027-03-12');
+  const g10=g('Llegar a $10k al mes','1y','2026-12-13','');
+  const gFb=g('Segundo ingreso con mis páginas de Facebook','1y','2026-12-13','');
+  const gEm=g('Fondo de emergencia','1y','2026-12-13','');
+  const gEn=g('Mejorar mi inglés','1y','2026-12-13','');
+  const m=(name,unit,goalId,target)=>({id:uid(),name,unit,start:0,target:target==null?null:target,current:0,goalId,hist:[]});
+  return {north:'',why:'',seeded:true,goals:[g90,g10,gFb,gEm,gEn],
+    metrics:[m('Ventas del Kit Inicial','ventas',g90.id),m('Comentarios EDITA','comentarios',g90.id),m('Miembros de la comunidad','personas',g90.id),m('Ingreso del mes','US$',g10.id,10000)],
+    week:{start:visMonday(),steps:[]},checkins:[],wins:[]}}
+function visMonday(d){d=d?parseD(d):new Date();const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return iso(d)}
+function visNorm(){if(!S)return;if(!S.vision||typeof S.vision!=='object')S.vision=visSeed();const v=S.vision;
+  ['goals','metrics','checkins','wins'].forEach(k=>{if(!Array.isArray(v[k]))v[k]=[]});
+  if(!v.week||typeof v.week!=='object')v.week={start:visMonday(),steps:[]};if(!Array.isArray(v.week.steps))v.week.steps=[];
+  const mon=visMonday();if(v.week.start!==mon){const left=v.week.steps.filter(s=>!s.done).map(s=>Object.assign({},s,{carried:true}));v.week={start:mon,steps:left}}}
+const visGoal=id=>(S.vision.goals||[]).find(g=>g.id===id);
+const visMetric=id=>(S.vision.metrics||[]).find(m=>m.id===id);
+const dayN=(a,b)=>Math.round((parseD(b)-parseD(a))/864e5);
+const numF=n=>{n=+n||0;return Math.abs(n)>=1000?n.toLocaleString('es'):String(Math.round(n*100)/100)};
+function visTime(g){if(!g||!g.start||!g.end)return null;const t0=todayS();const tot=Math.max(1,dayN(g.start,g.end));const el=Math.max(0,Math.min(tot,dayN(g.start,t0)));return {tot,el,left:Math.max(0,dayN(t0,g.end)),frac:el/tot}}
+function visPace(m){const tg=m.target;if(tg==null||tg===''||+tg===+m.start)return {k:'none',l:'Ponle una meta'};
+  const pr=(+m.current-+m.start)/(+tg-+m.start);if(pr>=1)return {k:'ok',l:'Meta cumplida',pr:1};
+  const tm=visTime(visGoal(m.goalId));if(!tm)return {k:'info',l:Math.round(pr*100)+'% de la meta',pr};
+  if(tm.frac<.04)return {k:'info',l:'Recién empieza',pr};const r=pr/tm.frac;
+  if(r>=.9)return {k:'ok',l:'Vas al ritmo',pr};if(r>=.6)return {k:'warn',l:'Un poco atrás',pr};return {k:'bad',l:'Muy atrás',pr}}
+function visGoalPace(g){const ms=S.vision.metrics.filter(m=>m.goalId===g.id&&m.target!=null&&m.target!=='');if(!ms.length)return null;const ps=ms.map(visPace);const rank={bad:0,warn:1,info:2,none:2,ok:3};return ps.sort((a,b)=>rank[a.k]-rank[b.k])[0]}
+function visStreak(){const set=new Set(S.vision.checkins.map(c=>c.d));let d=new Date();if(!set.has(iso(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
+function visAllTasks(){const out=[];S.projects.forEach(p=>p.tasks.forEach(t=>out.push({p,t})));return out}
+function visDone(p,t){const sp=p.props.find(x=>x.id===p.statusPropId);if(!sp)return false;const o=sp.options.find(o=>o.id===t.props[sp.id]);return !!(o&&o.done)}
+const vDot=k=>`<span class="vdot ${k}"></span>`;
+function vVision(){visNorm();const v=S.vision;const t0=todayS();const name=(S.userName||'').split(' ')[0];
+  const h=new Date().getHours();const hi=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';
+  const today=v.checkins.find(c=>c.d===t0);const streak=visStreak();
+  const prev=PREVIEW?`<div class="vprev">${ic('alert',14)} Vista previa: lo que cambies aquí se guarda solo en este navegador, no en tu cuenta.</div>`:'';
+  const hero=`<div class="vhero"><div class="vkick">${hi}${name?', '+esc(name):''} · ${new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}</div>
+    <h2 class="vn" data-a="pushM" data-m="vis">${v.north?esc(v.north):'<span class="vph">¿Quién quieres ser en 3 años? Toca aquí y escríbelo.</span>'}</h2>
+    ${v.why?`<p class="vwhy">${esc(v.why)}</p>`:''}<button class="vbtn" data-a="pushM" data-m="vis">${ic('sparkle',14)}Editar mi visión</button></div>`;
+  const E=U.visE||0;
+  const check=today?`<div class="vglass vcheck done"><div class="vrow"><h3>Check-in de hoy</h3><span class="vstreak">🔥 ${streak} ${streak===1?'día':'días'} seguidos</span></div>
+      <p class="vmut">Energía ${'●'.repeat(today.energy||0)}${'○'.repeat(5-(today.energy||0))}</p>${today.did?`<p><b>Hoy hice:</b> ${esc(today.did)}</p>`:''}${today.next?`<p><b>Mañana:</b> ${esc(today.next)}</p>`:''}
+      <button class="vbtn sm" data-a="visCheckEdit">Cambiar</button></div>`
+    :`<div class="vglass vcheck"><div class="vrow"><h3>Check-in de hoy</h3><span class="vstreak">${streak?'🔥 '+streak+(streak===1?' día':' días'):'Empieza tu racha'}</span></div>
+      <div class="vlbl">¿Cómo está tu energía?</div><div class="ven">${[1,2,3,4,5].map(n=>`<button class="${E===n?'on':''}" data-a="visE" data-v="${n}">${n}</button>`).join('')}</div>
+      <div class="vlbl">¿Qué hiciste hoy por tu meta?</div><input class="vinp" id="visDid" data-i="visDid" value="${esc(U.visDid||'')}" placeholder="Ej: grabé 2 reels del kit">
+      <div class="vlbl">¿Cuál es tu una acción de mañana?</div><input class="vinp" id="visNext" data-i="visNext" value="${esc(U.visNext||'')}" placeholder="Ej: publicar el reel EDITA">
+      <button class="vbtn pri" data-a="visCheck">${ic('check',14)}Guardar check-in</button></div>`;
+  const goalCard=g=>{const tm=visTime(g);const pc=visGoalPace(g);const pr=S.projects.find(p=>p.id===g.projectId);
+    const linked=visAllTasks().filter(x=>x.t.goal===g.id);const open=linked.filter(x=>!visDone(x.p,x.t)).length;
+    return `<div class="vgoal" data-a="pushM" data-m="goal" data-id="${g.id}"><div class="vgt">${esc(g.title||'Sin título')}</div>
+      ${tm?`<div class="vmut">Día ${tm.el} de ${tm.tot} · quedan ${tm.left} días</div><div class="vbar thin"><i style="width:${Math.round(tm.frac*100)}%"></i></div>`:`<div class="vmut">${g.end?'Hasta '+fmtD(g.end):'Sin fecha final: toca para ponerla'}</div>`}
+      <div class="vmeta">${pc?`${vDot(pc.k)}${esc(pc.l)}`:''}${pr?`<span>${esc(pr.emoji)} ${esc(pr.name)}</span>`:''}${linked.length?`<span>${open} contenidos pendientes</span>`:''}</div></div>`};
+  const goals=`<div class="vsec"><div class="vsech"><h3>Mis metas</h3><button class="vbtn sm" data-a="visNewGoal">${ic('plus',14)}Meta</button></div>
+    ${v.seeded?`<p class="vmut vnote">Estas metas son un punto de partida con lo que me has contado. Tócalas para corregirlas, ponerles fecha o borrarlas.</p>`:''}
+    <div class="vcols">${HZ.map(([k,l])=>{const gs=v.goals.filter(g=>g.horizon===k);return `<div class="vcol"><div class="vhz">${l}</div>${gs.map(goalCard).join('')||`<button class="vempty" data-a="visNewGoal" data-h="${k}">+ ¿Dónde quieres estar en ${l}?</button>`}</div>`}).join('')}</div></div>`;
+  const metCard=m=>{const pc=visPace(m);const g=visGoal(m.goalId);const pct=pc.pr!=null?Math.max(0,Math.min(100,Math.round(pc.pr*100))):0;
+    return `<div class="vglass vmet" data-a="pushM" data-m="metric" data-id="${m.id}"><div class="vml">${esc(m.name)}</div>
+      <div class="vmv">${numF(m.current)}<small>${m.target!=null&&m.target!==''?' / '+numF(m.target):''} ${esc(m.unit||'')}</small></div>
+      <div class="vbar"><i style="width:${pct}%"></i></div><div class="vmeta">${vDot(pc.k)}${esc(pc.l)}${g?`<span>${esc(g.title)}</span>`:''}</div></div>`};
+  const mets=`<div class="vsec"><div class="vsech"><h3>Mis números</h3><button class="vbtn sm" data-a="visNewMetric">${ic('plus',14)}Número</button></div>
+    <div class="vgrid">${v.metrics.map(metCard).join('')||'<p class="vmut">Agrega los números que te dicen si avanzas.</p>'}</div></div>`;
+  const st=v.week.steps;const gOpts=sel=>`<option value="">Sin meta</option>`+v.goals.map(g=>`<option value="${g.id}" ${sel===g.id?'selected':''}>${esc(g.title)}</option>`).join('');
+  const week=`<div class="vglass"><div class="vrow"><h3>El camino de esta semana</h3><span class="vmut">${st.filter(s=>s.done).length}/${st.length} hechos</span></div>
+    ${st.map(s=>{const g=visGoal(s.goalId);return `<div class="vstep ${s.done?'done':''}"><button class="vck" data-a="visStep" data-id="${s.id}">${s.done?ic('check',13):''}</button><div class="vsx"><div>${esc(s.t)}</div>${g||s.carried?`<div class="vmut">${g?esc(g.title):''}${s.carried?(g?' · ':'')+'viene de la semana pasada':''}</div>`:''}</div><button class="vx" data-a="visStepDel" data-id="${s.id}" title="Quitar">${ic('x',13)}</button></div>`}).join('')||'<p class="vmut">Elige 3 pasos que te acerquen a tus metas esta semana.</p>'}
+    ${st.length>=3?'<p class="vmut vnote">Con 3 pasos basta. Mejor terminarlos que sumar más.</p>':''}
+    <div class="vadd"><input class="vinp" id="visStepIn" data-i="visStepIn" data-k="visStepEnter" value="${esc(U.visStepIn||'')}" placeholder="Nuevo paso de la semana"><select class="vinp" data-c="visStepGoal">${gOpts(U.visStepGoal||'')}</select><button class="vbtn" data-a="visStepAdd">${ic('plus',14)}</button></div></div>`;
+  const wk0=v.week.start,wk1=iso(new Date(parseD(wk0).getTime()+6*864e5));
+  const wkT=visAllTasks().filter(x=>x.t.date&&x.t.date>=wk0&&x.t.date<=wk1);const wkG=wkT.filter(x=>x.t.goal);
+  const up=visAllTasks().filter(x=>x.t.goal&&!visDone(x.p,x.t)).sort((a,b)=>byDate(a.t,b.t)).slice(0,5);
+  const cont=`<div class="vglass"><div class="vrow"><h3>Contenido que empuja tus metas</h3></div>
+    <div class="vbig">${wkG.length}<small> de ${wkT.length} piezas de esta semana van a una meta</small></div>
+    ${up.map(x=>`<div class="vtask" data-a="visTask" data-p="${x.p.id}" data-id="${x.t.id}"><span>${esc(x.t.title||'Sin título')}</span><span class="vmut">${x.t.date?fmtD(x.t.date):''}</span></div>`).join('')||'<p class="vmut">Abre un contenido y elige su Meta para conectarlo aquí.</p>'}</div>`;
+  const wins=`<div class="vglass"><div class="vrow"><h3>Victorias recientes</h3></div>
+    ${v.wins.slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,6).map(w=>`<div class="vwin"><span>🏆 ${esc(w.t)}</span><span class="vmut">${fmtD(w.d)}<button class="vx" data-a="visWinDel" data-id="${w.id}" title="Quitar">${ic('x',12)}</button></span></div>`).join('')||'<p class="vmut">Anota cada logro, por pequeño que sea. Te servirá en los días flojos.</p>'}
+    <div class="vadd"><input class="vinp" id="visWinIn" data-i="visWinIn" data-k="visWinEnter" value="${esc(U.visWinIn||'')}" placeholder="Ej: primera venta del kit"><button class="vbtn" data-a="visWinAdd">${ic('plus',14)}</button></div></div>`;
+  return `<div class="vis">${prev}<div class="vtop">${hero}${check}</div>${goals}${mets}<div class="vgrid2">${week}${cont}</div>${wins}</div>`}
+function mVis(){const v=S.vision;return `<div class="modal"><div class="mhead"><h3>Mi visión</h3><button class="btn ghost sm icon" data-a="closeM" title="Cerrar">${ic('x')}</button></div>
+  <div class="field"><label>Mi estrella del norte</label><textarea class="inp" id="visNorth" rows="3" placeholder="Ej: En 3 años vivo de mi marca personal y mis productos, con tiempo para mi familia.">${esc(v.north)}</textarea></div>
+  <div class="field"><label>¿Por qué lo quiero?</label><textarea class="inp" id="visWhy" rows="3" placeholder="Lo que te mueve cuando baja la motivación.">${esc(v.why)}</textarea></div>
+  <div class="mfoot"><span></span><button class="btn pri" data-a="visSave">Guardar</button></div></div>`}
+function mGoal(m){const g=m.id?visGoal(m.id):null;const x=g||{title:'',horizon:m.h||'1y',start:todayS(),end:'',projectId:''};
+  return `<div class="modal"><div class="mhead"><h3>${g?'Editar meta':'Nueva meta'}</h3><button class="btn ghost sm icon" data-a="closeM" title="Cerrar">${ic('x')}</button></div>
+  <div class="field"><label>Meta</label><input class="inp" id="gTitle" value="${esc(x.title)}" placeholder="Ej: Vender 50 kits"></div>
+  <div class="field"><label>Horizonte</label><select class="inp" id="gHz">${HZ.map(([k,l])=>`<option value="${k}" ${x.horizon===k?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="field"><label>Empieza</label><input class="inp" type="date" id="gStart" value="${esc(x.start)}"></div>
+  <div class="field"><label>Fecha final</label><input class="inp" type="date" id="gEnd" value="${esc(x.end)}"></div>
+  <div class="field"><label>Área (proyecto) que la empuja</label><select class="inp" id="gProj"><option value="">Ninguna</option>${S.projects.map(p=>`<option value="${p.id}" ${x.projectId===p.id?'selected':''}>${esc(p.emoji)} ${esc(p.name)}</option>`).join('')}</select></div>
+  <div class="mfoot">${g?`<button class="btn danger" data-a="visGoalDel" data-id="${g.id}">Eliminar</button>`:'<span></span>'}<button class="btn pri" data-a="visGoalSave" data-id="${g?g.id:''}">${g?'Guardar':'Crear meta'}</button></div></div>`}
+function mMetric(m){const x=m.id?visMetric(m.id):null;const y=x||{name:'',unit:'',start:0,target:'',current:0,goalId:'',hist:[]};
+  const hist=(y.hist||[]).slice(-6).reverse();
+  return `<div class="modal"><div class="mhead"><h3>${x?esc(y.name):'Nuevo número'}</h3><button class="btn ghost sm icon" data-a="closeM" title="Cerrar">${ic('x')}</button></div>
+  ${x?`<div class="field"><label>Valor de hoy</label><input class="inp" type="number" step="any" id="mCur" value="${esc(y.current)}"></div>`:''}
+  <div class="field"><label>Nombre</label><input class="inp" id="mName" value="${esc(y.name)}" placeholder="Ej: Ventas del kit"></div>
+  <div class="field"><label>Unidad</label><input class="inp" id="mUnit" value="${esc(y.unit)}" placeholder="Ej: ventas, US$, personas, horas"></div>
+  <div class="field"><label>Valor inicial</label><input class="inp" type="number" step="any" id="mStart" value="${esc(y.start)}"></div>
+  <div class="field"><label>Meta</label><input class="inp" type="number" step="any" id="mTarget" value="${esc(y.target==null?'':y.target)}" placeholder="Ej: 50"></div>
+  ${x?'':`<div class="field"><label>Valor de hoy</label><input class="inp" type="number" step="any" id="mCur" value="0"></div>`}
+  <div class="field"><label>Meta a la que pertenece</label><select class="inp" id="mGoal"><option value="">Ninguna</option>${S.vision.goals.map(g=>`<option value="${g.id}" ${y.goalId===g.id?'selected':''}>${esc(g.title)}</option>`).join('')}</select></div>
+  ${hist.length?`<div class="field"><label>Últimos registros</label>${hist.map(h=>`<div class="muted">${fmtD(h.d)}: ${numF(h.v)} ${esc(y.unit)}</div>`).join('')}</div>`:''}
+  <div class="mfoot">${x?`<button class="btn danger" data-a="visMetDel" data-id="${x.id}">Eliminar</button>`:'<span></span>'}<button class="btn pri" data-a="visMetSave" data-id="${x?x.id:''}">${x?'Guardar':'Crear'}</button></div></div>`}
+const vnum=id=>{const s=($(id)||{}).value;return s===''||s==null?null:+s};
+Object.assign(A,{
+  visE(el){U.visE=+el.dataset.v;renderApp()},
+  visCheck(){const v=S.vision;const d=todayS();const did=(U.visDid||'').trim(),next=(U.visNext||'').trim();if(!U.visE&&!did){toast('Elige tu energía o escribe qué hiciste hoy');return}
+    v.checkins=v.checkins.filter(c=>c.d!==d);v.checkins.push({d,energy:U.visE||0,did,next});U.visE=0;U.visDid='';U.visNext='';save();renderApp();toast('Check-in guardado. Racha: '+visStreak())},
+  visCheckEdit(){const v=S.vision;const d=todayS();const c=v.checkins.find(c=>c.d===d);if(c){U.visE=c.energy;U.visDid=c.did;U.visNext=c.next}v.checkins=v.checkins.filter(c=>c.d!==d);save();renderApp()},
+  visSave(){const v=S.vision;v.north=$('#visNorth').value.trim();v.why=$('#visWhy').value.trim();save();closeM();renderApp()},
+  visNewGoal(el){openM({m:'goal',h:el.dataset.h||''});setTimeout(()=>{const n=$('#gTitle');n&&n.focus()},20)},
+  visGoalSave(el){const t=$('#gTitle').value.trim();if(!t){$('#gTitle').focus();return}const d={title:t,horizon:$('#gHz').value,start:$('#gStart').value,end:$('#gEnd').value,projectId:$('#gProj').value};
+    const g=el.dataset.id&&visGoal(el.dataset.id);if(g)Object.assign(g,d);else S.vision.goals.push(Object.assign({id:uid()},d));S.vision.seeded=false;save();closeM();renderApp()},
+  visGoalDel(el){if(!confirm('¿Eliminar esta meta? Sus números y contenidos quedarán sin meta.'))return;const id=el.dataset.id;const v=S.vision;v.goals=v.goals.filter(g=>g.id!==id);v.metrics.forEach(m=>{if(m.goalId===id)m.goalId=''});v.week.steps.forEach(s=>{if(s.goalId===id)s.goalId=''});S.projects.forEach(p=>p.tasks.forEach(t=>{if(t.goal===id)t.goal=null}));save();closeM();renderApp()},
+  visNewMetric(){openM({m:'metric'});setTimeout(()=>{const n=$('#mName');n&&n.focus()},20)},
+  visMetSave(el){const n=$('#mName').value.trim();if(!n){$('#mName').focus();return}const cur=vnum('#mCur')||0;
+    const d={name:n,unit:$('#mUnit').value.trim(),start:vnum('#mStart')||0,target:vnum('#mTarget'),goalId:$('#mGoal').value};
+    let m=el.dataset.id&&visMetric(el.dataset.id);if(!m){m=Object.assign({id:uid(),current:cur,hist:[]},d);S.vision.metrics.push(m);m.hist.push({d:todayS(),v:cur})}
+    else{Object.assign(m,d);if(+m.current!==cur){m.current=cur;m.hist=(m.hist||[]).filter(h=>h.d!==todayS());m.hist.push({d:todayS(),v:cur})}}
+    S.vision.seeded=false;save();closeM();renderApp()},
+  visMetDel(el){if(!confirm('¿Eliminar este número?'))return;S.vision.metrics=S.vision.metrics.filter(m=>m.id!==el.dataset.id);save();closeM();renderApp()},
+  visStepAdd(){const t=(U.visStepIn||'').trim();if(!t){const n=$('#visStepIn');n&&n.focus();return}S.vision.week.steps.push({id:uid(),t,goalId:U.visStepGoal||'',done:false});U.visStepIn='';save();renderApp();const n=$('#visStepIn');n&&n.focus()},
+  visStep(el){const s=S.vision.week.steps.find(s=>s.id===el.dataset.id);if(s){s.done=!s.done;save();renderApp();if(s.done)toast('Paso hecho. Sigue así')}},
+  visStepDel(el){S.vision.week.steps=S.vision.week.steps.filter(s=>s.id!==el.dataset.id);save();renderApp()},
+  visWinAdd(){const t=(U.visWinIn||'').trim();if(!t){const n=$('#visWinIn');n&&n.focus();return}S.vision.wins.push({id:uid(),d:todayS(),t});U.visWinIn='';save();renderApp();toast('🏆 Victoria guardada')},
+  visWinDel(el){S.vision.wins=S.vision.wins.filter(w=>w.id!==el.dataset.id);save();renderApp()},
+  visTask(el){S.cur=el.dataset.p;navSave();renderApp();openM({m:'task',id:el.dataset.id})}
+});
+Object.assign(C,{visStepGoal(el){U.visStepGoal=el.value},tGoal(el){T().goal=el.value||null;save();renderModal();renderApp()}});
+Object.assign(I,{visDid(el){U.visDid=el.value},visNext(el){U.visNext=el.value},visStepIn(el){U.visStepIn=el.value},visWinIn(el){U.visWinIn=el.value}});
+Object.assign(K,{visStepEnter(){A.visStepAdd()},visWinEnter(){A.visWinAdd()}});
 
 boot();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
