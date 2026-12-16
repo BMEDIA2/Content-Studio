@@ -814,6 +814,27 @@ select.vinp{width:auto;max-width:42%}
 @media (max-width:420px){.vnum{min-height:150px}.vnv{font-size:32px}.vnum.big .vnv{font-size:44px}}
 @media (max-width:760px){.vis{padding:20px 16px;border-radius:22px;margin:-4px -4px 0}.vtop{grid-template-columns:1fr}.vn{font-size:30px}select.vinp{max-width:38%}.vfocus{flex-direction:row;align-items:flex-start}.vnode{width:120px}.vboard{grid-template-columns:1fr 1fr}.vcov{height:120px}}
 @media (max-width:420px){.vboard{grid-template-columns:1fr}}
+/* ---------- Navegación ---------- */
+.top.notabs{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.psel{max-width:220px}
+.setl{display:grid;gap:4px;margin:4px 0 6px}
+.setr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:10px 12px;border-radius:12px;border:1px solid var(--line2);transition:background .12s,border-color .12s}
+.setr:hover{background:var(--hover);border-color:var(--line)}
+.setr .si{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--line2);flex:none}
+.setr .st{display:grid;gap:2px;min-width:0}.setr .st small{color:var(--muted);font-size:12px}
+.vtop.solo{grid-template-columns:1fr}
+.vtoday .vhero .vfocus{margin-top:14px}
+.tgrp{margin-top:12px}.tgrp:first-of-type{margin-top:4px}
+.tgl{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--vm,#8a8a93);margin-bottom:4px}
+.tgl span{font-weight:500;opacity:.8}
+.tgrp.late .tgl{color:#f87171}
+.trow{display:flex;align-items:center;gap:10px;padding:9px 8px;margin:0 -8px;border-radius:10px;cursor:pointer;font-size:13.5px}
+.trow:hover{background:rgba(255,255,255,.05)}
+.trow .tt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trow .tpe{width:22px;text-align:center;flex:none}
+.rsec{margin-top:30px}
+.cchip .cpe{margin-right:4px}
+@media (max-width:760px){.psel{max-width:130px;font-size:12.5px}.top .psel{order:5}}
 </style>
 </head>
 <body>
@@ -919,6 +940,7 @@ function norm(){
   if(!S.projects.find(p=>p.id===S.cur))S.cur=S.projects[0].id;
   if(!S.cal){const d=new Date();S.cal={y:d.getFullYear(),m:d.getMonth()}}
   S.projects.forEach(p=>{p.props=p.props||[];p.pillars=p.pillars||[];p.tasks=p.tasks||[];p.pages=p.pages||[];p.resources=p.resources||[];p.tasks.forEach(t=>{t.props=t.props||{};t.check=t.check||[];t.comments=t.comments||[];t.desc=t.desc||'';t.title=t.title||''})});
+  if(['dashboard','pillars','published'].includes(S.view))S.view='results';
   visNorm();
 }
 function save(){if(!S)return;S.rev=Date.now();saveLocal();schedulePush()}
@@ -948,7 +970,8 @@ function valText(t,p){const v=t.props[p.id];if(v==null||v===''||(Array.isArray(v
   if(p.type==='url')return `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(String(v).replace(/^https?:\/\//,'').slice(0,28))}</a>`;
   return `<span title="${esc(v)}">${esc(String(v).slice(0,40))}</span>`}
 function filtered(){const p=P();const q=U.q.trim().toLowerCase();const f=U.f;
-  return p.tasks.filter(t=>{
+  const base=allPOn()?S.projects.flatMap(x=>x.tasks.map(t=>{PMAP.set(t,x);return t})):p.tasks;
+  return base.filter(t=>{
     if(q&&!(t.title+' '+(t.desc||'').replace(/<[^>]+>/g,' ')).toLowerCase().includes(q))return false;
     if(f){const [k,a,b]=f.split(':');
       if(k==='pil'&&t.pillar!==a)return false;
@@ -962,29 +985,6 @@ function pillarRows(){const p=P();return p.pillars.map(x=>({label:x.name,color:x
 
 /* ---------- layout ---------- */
 const wide=()=>innerWidth>860;
-function sidebar(){const p=P();
-  return `<aside class="side ${U.side?'open':''} ${S.sideHidden?'hid':''}">
-  <div class="brand"><div class="logo">${ic('sparkle',17)}</div><div>Content Studio<small>Instagram · YouTube · Stories</small></div><button class="sclose" data-a="sideClose" title="Cerrar barra lateral" aria-label="Cerrar barra lateral">${ic(wide()?'chevL':'x')}</button></div>
-  <button class="sitem ${S.view==='vision'?'on':''}" data-a="nav" data-v="vision"><span class="ic">${ic('sparkle',14)}</span><span class="tx">Mi visión</span></button>
-  <div class="slabel">Proyectos <button data-a="newProj" title="Nuevo proyecto">${ic('plus',14)}</button></div>
-  ${S.projects.map(x=>`<button class="sitem ${x.id===p.id?'on':''}" data-a="proj" data-id="${x.id}"><span class="ic">${esc(x.emoji)}</span><span class="tx">${esc(x.name)}</span></button>`).join('')}
-  <div class="slabel m-only">Vistas</div>
-  ${VIEWS.map(([v,l,i])=>`<button class="sitem m-only ${S.view===v?'on':''}" data-a="nav" data-v="${v}"><span class="ic">${ic(i,14)}</span><span class="tx">${l}</span></button>`).join('')}
-  <div class="slabel">Páginas <button data-a="newPage" title="Nueva página">${ic('plus',14)}</button></div>
-  ${p.pages.map(g=>`<button class="sitem ${S.view==='page'&&S.pageId===g.id?'on':''}" data-a="openPage" data-id="${g.id}"><span class="ic">${esc(g.icon)}</span><span class="tx">${esc(g.title||'Sin título')}</span></button>`).join('')||'<div class="sitem" style="opacity:.55">Sin páginas</div>'}
-  <div class="sfoot">
-   <button class="sitem acct-item" data-a="pushM" data-m="sync"><span class="ic av">${esc(userName(SB.user).charAt(0).toUpperCase())}</span><span class="tx"><b>${esc(userName(SB.user))}</b><small>${esc((SB.user&&SB.user.email)||'')}</small></span></button>
-   <button class="sitem m-only" data-a="pushM" data-m="props"><span class="ic">${ic('sliders')}</span>Propiedades</button>
-   <button class="sitem cta" data-a="asana"><span class="ic">${ic('inbox')}</span>Importar de Asana</button>
-   <div class="slabel" style="padding-top:8px">Tema</div>
-   <div class="themes">${[['minimal','Mínimo','linear-gradient(135deg,#050505 50%,#f4f4f5 50%)'],['light','Claro','linear-gradient(135deg,#fff 50%,#6c5ce7 50%)'],['dark','Oscuro','linear-gradient(135deg,#16171d 50%,#b14bf4 50%)'],['brand','Marca','linear-gradient(135deg,#0B1F1C 50%,#D6A431 50%)']].map(([k,l,g])=>`<button class="${(S.theme||'light')===k?'on':''}" data-a="theme" data-t="${k}" title="Tema ${l}"><span class="sw3" style="background:${g}"></span>${l}</button>`).join('')}</div>
-   <button class="sitem" data-a="exportData"><span class="ic">${ic('download')}</span>Exportar copia</button>
-   <button class="sitem" data-a="importData"><span class="ic">${ic('upload')}</span>Restaurar copia</button>
-  </div></aside>${U.side?'<div class="scrim" data-a="burger"></div>':''}`}
-function header(){const p=P();const vt=S.view==='page'?'Página':(VIEWS.find(v=>v[0]===S.view)||VIEWS[0])[1];
-  return `<div class="top"><button class="burger ${S.sideHidden?'show':''}" data-a="burger" title="Abrir barra lateral" aria-label="Abrir barra lateral">${ic('menu')}</button><div style="min-width:0"><div class="crumb">${esc(p.emoji)} ${esc(p.name)}</div><h1>${esc(vt)}</h1></div><div class="grow"></div>
-  ${syncPill()}<button class="btn hide-m" data-a="asana" title="Importar de Asana">${ic('inbox')}Importar</button><button class="btn hide-m" data-a="pushM" data-m="props">${ic('sliders')}Propiedades</button><button class="btn pri" data-a="newTask">${ic('plus')}Nuevo contenido</button></div>
-  <div class="tabs"><div class="seg">${VIEWS.map(([v,l,i])=>`<button class="tab ${S.view===v?'on':''}" data-a="nav" data-v="${v}">${ic(i,15)}${l}</button>`).join('')}</div></div>`}
 function filterBar(extra){const p=P();let o='<option value="">Filtro: todo</option>';
   if(p.pillars.length)o+=`<optgroup label="Pilar">${p.pillars.map(x=>`<option value="pil:${x.id}" ${U.f==='pil:'+x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</optgroup>`;
   p.props.filter(x=>(x.type==='select'||x.type==='multi')&&x.options.length).forEach(x=>{o+=`<optgroup label="${esc(x.name)}">${x.options.map(y=>{const v='p:'+x.id+':'+y.id;return `<option value="${v}" ${U.f===v?'selected':''}>${esc(y.label)}</option>`}).join('')}</optgroup>`});
@@ -1066,8 +1066,8 @@ function vCalM(){const y=S.cal.y,m=S.cal.m;const first=new Date(y,m,1);const off
   <div class="dayh"><h3>${esc(dl)}</h3><button class="btn sm" data-a="newTask" data-date="${sel}">${ic('plus',14)}Añadir</button></div>
   ${dayItems.map(t=>{const cc=cardColor(t);const sp=prop(P().statusPropId);return `<div class="mrow" data-a="openTask" data-id="${t.id}" style="--c:${cc||'var(--line)'}"><span class="cbar"></span><div class="mb"><div class="mt">${esc(t.title||'Sin título')}</div><div class="chips">${sp?valPills(t,sp):''}</div></div></div>`}).join('')||'<div class="note" style="margin-bottom:16px">Nada programado este día.</div>'}
   ${nod.length?`<div class="dayh" style="margin-top:18px"><h3>Sin fecha (${nod.length})</h3></div>${nod.map(t=>`<div class="mrow" data-a="openTask" data-id="${t.id}" style="--c:${cardColor(t)||'var(--line)'}"><span class="cbar"></span><div class="mb"><div class="mt">${esc(t.title||'Sin título')}</div></div></div>`).join('')}`:''}`}
-function chip(t){const cc=cardColor(t);
-  return `<div class="cchip ${isDone(t)?'done':''}" draggable="${isTouch()?'false':'true'}" data-drag="${t.id}" data-a="openTask" data-id="${t.id}" style="--c:${cc||'#6d5efc'}" title="${esc(t.title)}">${esc(t.title||'Sin título')}</div>`}
+function chip(t){const fp=allPOn()?tProj(t):null;const fo=!!(fp&&fp.id!==S.cur);const cc=fo?null:cardColor(t);
+  return `<div class="cchip ${(fp?visDone(fp,t):isDone(t))?'done':''}" draggable="${isTouch()||fo?'false':'true'}" ${fo?'':`data-drag="${t.id}"`} data-a="openTask" data-id="${t.id}" style="--c:${cc||'#8b8b95'}" title="${esc(t.title)}">${fp?`<span class="cpe">${esc(fp.emoji)}</span>`:''}${esc(t.title||'Sin título')}</div>`}
 function vCal(){const y=S.cal.y,m=S.cal.m;const first=new Date(y,m,1);const off=(first.getDay()+6)%7;const ts=filtered();const t0=todayS();
   const byDay={};ts.forEach(t=>{if(t.date)(byDay[t.date]=byDay[t.date]||[]).push(t)});
   let cells='';for(let i=0;i<42;i++){const d=new Date(y,m,1-off+i);const s=iso(d);
@@ -1113,7 +1113,7 @@ function vOverview(){const p=P();const ts=p.tasks;const t0=todayS();const next=t
   <div style="margin-top:32px"><button class="btn ghost danger sm" data-a="delProj">${ic('trash',14)}Eliminar proyecto</button></div>`}
 function vPage(){const g=page(S.pageId);if(!g){S.view='overview';return vOverview()}
   const b=(c,l,v)=>`<button data-a="fmt" data-cmd="${c}" ${v?`data-v="${v}"`:''}>${l}</button>`;
-  return `<div class="pageed"><button class="btn ghost sm" data-a="nav" data-v="overview">← Overview</button><div style="margin-top:14px"><span class="pico" data-a="pageIcon" title="Cambiar icono">${esc(g.icon)}</span></div>
+  return `<div class="pageed"><button class="btn ghost sm" data-a="nav" data-v="overview">← Proyecto</button><div style="margin-top:14px"><span class="pico" data-a="pageIcon" title="Cambiar icono">${esc(g.icon)}</span></div>
   <input class="ptitle" id="pageTitle" data-i="pageTitle" value="${esc(g.title)}" placeholder="Sin título">
   <div class="fmtbar"><button class="fb-pri" data-a="blkMenu" title="Insertar mapa, rueda, flujo, tarjetas…">＋ Bloque visual</button><span class="fb-sep"></span>${b('formatBlock','H1','H1')}${b('formatBlock','H2','H2')}${b('formatBlock','H3','H3')}${b('formatBlock','¶','P')}<button data-a="szMenu" title="Tamaño del texto">Aa ▾</button><span class="fb-sep"></span>${b('bold','<b>B</b>')}${b('italic','<i>I</i>')}${b('underline','<u>U</u>')}${b('strikeThrough','<s>S</s>')}${b('insertUnorderedList','• Lista')}${b('insertOrderedList','1. Lista')}${b('formatBlock','❝ Cita','BLOCKQUOTE')}${b('createLink','🔗 Link')}<button data-a="cleanSel" title="Quitar formato y tamaño del texto seleccionado (o del párrafo actual)">⌫ Quitar formato</button><span style="flex:1"></span><button data-a="delPage" style="color:#e5484d">🗑 Eliminar</button></div>
   <div class="editor" id="pageBody" contenteditable="true" data-i="pageBody">${g.content||''}</div></div>`}
@@ -1124,11 +1124,11 @@ function renderApp(){
   document.documentElement.dataset.theme=['dark','brand','minimal'].includes(S.theme)?S.theme:'light';
   const app=$('#app');const a=document.activeElement;const id=a&&a.id&&app.contains(a)?a.id:null;let s1=null,s2=null;try{s1=a.selectionStart;s2=a.selectionEnd}catch(e){}
   const vw=$('#view');const st=vw?vw.scrollTop:0;const bd=$('.board');const sl=bd?bd.scrollLeft:0;const same=U.lastView===S.view+(S.view==='page'?S.pageId:'');
-  const m=isM();const V={vision:vVision,overview:vOverview,board:vBoard,list:m?vListM:vList,calendar:m?vCalM:vCal,published:vPub,dashboard:vDash,pillars:vPillars,page:vPage}[S.view]||vOverview;
+  const m=isM();const V={today:vToday,vision:vVision,docs:vDocs,results:vResults,overview:vOverview,board:vBoard,list:m?vListM:vList,calendar:m?vCalM:vCal,published:vResults,dashboard:vResults,pillars:vResults,page:vPage}[S.view]||vToday;
   const body=V();
-  const bn=[['vision','Visión','sparkle'],['overview','Inicio','home'],['board','Board','board'],['calendar','Calendario','cal']];
+  const bn=[['today','Hoy','home'],['content','Contenido','board'],['vision','Visión','sparkle'],['docs','Documentos','file']];
   app.innerHTML=sidebar()+`<main>${header()}<div class="view${same?'':' anim'}" id="view">${body}</div></main>
-  <nav class="bnav">${bn.map(([v,l,i])=>`<button class="${S.view===v?'on':''}" data-a="nav" data-v="${v}">${ic(i)}${l}</button>`).join('')}<button class="${['list','dashboard','pillars','page','published'].includes(S.view)||U.side?'on':''}" data-a="burger">${ic('more')}Más</button></nav>
+  <nav class="bnav">${bn.map(([v,l,i])=>`<button class="${secOf(S.view)===v?'on':''}" data-a="nav" data-v="${v}">${ic(i)}${l}</button>`).join('')}<button class="${['results','project'].includes(secOf(S.view))||U.side?'on':''}" data-a="burger">${ic('more')}Más</button></nav>
   ${S.view==='page'?'':`<button class="fab" data-a="newTask" title="Nuevo contenido">${ic('plus')}</button>`}${bulkBar()}`;
   const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.content={dark:'#0d0e12',brand:'#0B1F1C',minimal:'#050505'}[S.theme]||'#f4f4f7';
   const bdn=$('.board');if(bdn&&m){bdn.onscroll=()=>{const cs=bdn.querySelectorAll('.col');let i=0,best=1e9;cs.forEach((c,j)=>{const d=Math.abs(c.offsetLeft-bdn.scrollLeft-14);if(d<best){best=d;i=j}});if(i!==U.colI){U.colI=i;document.querySelectorAll('.colnav button').forEach((b,j)=>b.classList.toggle('on',j===i))}}}
@@ -1200,7 +1200,7 @@ function mRes(){return `<div class="modal"><div class="mhead"><h3>Añadir recurs
   <div class="field"><label>Nota (opcional)</label><input class="inp" id="resN"></div>
   <div class="mfoot"><span></span><button class="btn pri" data-a="resSave">Guardar</button></div></div>`}
 function renderModal(){const r=$('#modal-root');const m=U.ms[U.ms.length-1];if(!m){r.innerHTML='';return}
-  const f={vis:mVis,goal:mGoal,metric:mMetric,area:mArea,task:mTask,props:mProps,newprop:mNewProp,pillar:mPillar,res:mRes,asana:mAsana,sync:mSync}[m.m];const html=f?f(m):'';
+  const f={settings:mSettings,vis:mVis,goal:mGoal,metric:mMetric,area:mArea,task:mTask,props:mProps,newprop:mNewProp,pillar:mPillar,res:mRes,asana:mAsana,sync:mSync}[m.m];const html=f?f(m):'';
   if(!html){U.ms.pop();return renderModal()}
   const a=document.activeElement;const id=a&&a.id&&r.contains(a)?a.id:null;let s1=null,s2=null;try{s1=a.selectionStart;s2=a.selectionEnd}catch(e){}
   const old=r.querySelector('.ov');const key=m.m+(m.id||'');const same=old&&old.dataset.k===key;const scr=same?old.scrollTop:0;
@@ -1435,14 +1435,14 @@ async function authRun(fn){const A=U.auth;const pw={pass:val('auPass'),pass2:val
   try{await fn(pw)}catch(e){A.busy=false;A.msg=['err',authErr(e)];if(U.auth.mode!=='app')drawAuth()}}
 async function enterApp(user){SB.user=user;DKEY=KEY+':'+user.id;U.auth={mode:'app'};const fresh=(()=>{try{return !sessionStorage.getItem(KEY+'-nav')}catch(e){return false}})();
   let local=null;try{local=JSON.parse(localStorage.getItem(DKEY))}catch(e){}
-  if(local&&Array.isArray(local.projects)){S=local;navRestore();norm();S.userName=userName(user);if(fresh)S.view='vision';renderApp()}
+  if(local&&Array.isArray(local.projects)){S=local;navRestore();norm();S.userName=userName(user);if(fresh)S.view='today';renderApp()}
   else{S=null;renderAuth('loading')}
   try{const d=await sbFetch();
     if(d&&d.data&&Array.isArray(d.data.projects)){if(!S||(+d.data.rev||0)>(+S.rev||0)){const n=S?navSnap():null;S=d.data;if(n)Object.assign(S,n);else navRestore();norm()}}
     else if(!S){let legacy=null;try{legacy=JSON.parse(localStorage.getItem(KEY))}catch(e){}
       if(legacy&&Array.isArray(legacy.projects)&&legacy.projects.length&&confirm('Encontramos contenido guardado en este navegador de antes de usar cuentas.\n\n¿Quieres pasarlo a tu cuenta?')){S=legacy;norm();try{localStorage.removeItem(KEY)}catch(e){}}
       else{S=null;norm()}}
-    S.userName=userName(user);if(fresh)S.view='vision';if(!S.rev)S.rev=Date.now();saveLocal();U.auth={mode:'app'};renderApp();
+    S.userName=userName(user);if(fresh)S.view='today';if(!S.rev)S.rev=Date.now();saveLocal();U.auth={mode:'app'};renderApp();
     if(!d||(+S.rev||0)>(+((d.data||{}).rev)||0))await sbPush();else setSync('ok')}
   catch(e){if(!S){renderAuth('login',['err','No pudimos cargar tus datos: '+authErr(e)]);return}setSync(navigator.onLine?'err':'offline',authErr(e))}}
 async function boot(){U.auth={mode:'loading'};renderAuth('loading');const cfg=sbCfg();if(!cfg){renderAuth('setup');return}
@@ -1987,7 +1987,8 @@ function vVision(){visNorm();const v=S.vision;const t0=todayS();const name=(S.us
   const wins=`<div class="vglass"><div class="vrow"><h3>Victorias recientes</h3></div>
     ${v.wins.slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,6).map(w=>`<div class="vwin"><span>🏆 ${esc(w.t)}</span><span class="vmut">${fmtD(w.d)}<button class="vx" data-a="visWinDel" data-id="${w.id}" title="Quitar">${ic('x',12)}</button></span></div>`).join('')||'<p class="vmut">Anota cada logro, por pequeño que sea. Te servirá en los días flojos.</p>'}
     <div class="vadd"><input class="vinp" id="visWinIn" data-i="visWinIn" data-k="visWinEnter" value="${esc(U.visWinIn||'')}" placeholder="Ej: primera venta del kit"><button class="vbtn" data-a="visWinAdd">${ic('plus',14)}</button></div></div>`;
-  return `<div class="vis" style="--fc:${vCol(fa.color)}">${prev}<div class="vtop">${hero}${check}</div>${areas}${board}${map}${mets}<div class="vgrid2">${week}${cont}</div>${wins}</div>`}
+  U._vp={check,week,focus,hi,name,prev,fc:vCol(fa.color)};
+  return `<div class="vis" style="--fc:${vCol(fa.color)}">${prev}<div class="vtop solo">${hero}</div>${areas}${board}${map}${mets}<div class="vgrid2">${cont}${wins}</div></div>`}
 function mVis(){const v=S.vision;return `<div class="modal"><div class="mhead"><h3>Mi visión</h3><button class="btn ghost sm icon" data-a="closeM" title="Cerrar">${ic('x')}</button></div>
   <div class="field"><label>Mi estrella del norte</label><textarea class="inp" id="visNorth" rows="3" placeholder="Ej: En 3 años vivo de mi marca personal y mis productos, con tiempo para mi familia.">${esc(v.north)}</textarea></div>
   <div class="field"><label>¿Por qué lo quiero?</label><textarea class="inp" id="visWhy" rows="3" placeholder="Lo que te mueve cuando baja la motivación.">${esc(v.why)}</textarea></div>
@@ -2075,6 +2076,64 @@ Object.assign(I,{visDid(el){U.visDid=el.value},visNext(el){U.visNext=el.value},v
   gPhotoUrl(el){const u=el.value.trim();if(!u||vPhoto(u)){U.gPhotoFor=el.dataset.id;U.gPhoto=u;visShowPhoto(u)}},
   aColor(el){document.querySelectorAll('.vsw button').forEach(b=>b.classList.toggle('on',b.dataset.v===el.value))}});
 Object.assign(K,{visStepEnter(){A.visStepAdd()},visWinEnter(){A.visWinAdd()},visMsEnter(){A.visMsAdd()}});
+/* ---------- Navegación: Hoy, Contenido, Visión, Documentos, Resultados ---------- */
+const SECS=[['today','Hoy','home'],['content','Contenido','board'],['vision','Visión','sparkle'],['docs','Documentos','file'],['results','Resultados','chart']];
+const CTABS=[['board','Tablero','board'],['list','Lista','list'],['calendar','Calendario','cal']];
+function secOf(v){return ['board','list','calendar'].includes(v)?'content':['dashboard','pillars','published','results'].includes(v)?'results':['overview','page'].includes(v)?'project':(['today','vision','docs'].includes(v)?v:'today')}
+const PMAP=new WeakMap();
+function allPOn(){return !!U.allP&&S.view==='calendar'&&S.projects.length>1}
+function tProj(t){return PMAP.get(t)||S.projects.find(x=>x.tasks.includes(t))||P()}
+function docStrip(s){const d=document.createElement('div');d.innerHTML=String(s||'').replace(/<\/(p|h[1-6]|li|div|blockquote)>|<br\s*\/?>/gi,' · ');return (d.textContent||'').replace(/(\s*·\s*)+/g,' · ').replace(/^\s*·\s*|\s*·\s*$/g,'').slice(0,160)}
+function sidebar(){const p=P();const s=secOf(S.view);
+  return `<aside class="side ${U.side?'open':''} ${S.sideHidden?'hid':''}">
+  <div class="brand"><div class="logo">${ic('sparkle',17)}</div><div>Content Studio<small>Tu contenido y tu visión</small></div><button class="sclose" data-a="sideClose" title="Cerrar barra lateral" aria-label="Cerrar barra lateral">${ic(wide()?'chevL':'x')}</button></div>
+  ${SECS.map(([k,l,i])=>`<button class="sitem ${s===k?'on':''}" data-a="nav" data-v="${k}"><span class="ic">${ic(i,14)}</span><span class="tx">${l}</span></button>`).join('')}
+  <div class="slabel">Proyectos <button data-a="newProj" title="Nuevo proyecto">${ic('plus',14)}</button></div>
+  ${S.projects.map(x=>`<button class="sitem ${s==='project'&&x.id===p.id?'on':''}" data-a="projOpen" data-id="${x.id}"><span class="ic">${esc(x.emoji)}</span><span class="tx">${esc(x.name)}</span></button>`).join('')}
+  <div class="sfoot">
+   <button class="sitem acct-item" data-a="pushM" data-m="sync"><span class="ic av">${esc(userName(SB.user).charAt(0).toUpperCase())}</span><span class="tx"><b>${esc(userName(SB.user))}</b><small>${esc((SB.user&&SB.user.email)||'')}</small></span></button>
+   <button class="sitem" data-a="pushM" data-m="settings"><span class="ic">${ic('sliders',14)}</span><span class="tx">Ajustes</span></button>
+  </div></aside>${U.side?'<div class="scrim" data-a="burger"></div>':''}`}
+function header(){const p=P();const s=secOf(S.view);
+  const title={today:'Hoy',content:'Contenido',vision:'Visión',docs:'Documentos',results:'Resultados',project:S.view==='page'?'Página':'Proyecto'}[s];
+  let dl=new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});dl=dl.charAt(0).toUpperCase()+dl.slice(1);
+  const all=allPOn();
+  const crumb=s==='today'?esc(dl):['content','results','project'].includes(s)?(all?'Todos los proyectos':`${esc(p.emoji)} ${esc(p.name)}`):'';
+  const pick=['content','results'].includes(s)&&S.projects.length>1?`<select class="inp psel" data-c="projSel" title="Proyecto">${S.projects.map(x=>`<option value="${x.id}" ${!all&&x.id===p.id?'selected':''}>${esc(x.emoji)} ${esc(x.name)}</option>`).join('')}${S.view==='calendar'?`<option value="*" ${all?'selected':''}>Todos los proyectos</option>`:''}</select>`:'';
+  const tabs=s==='content'?`<div class="tabs"><div class="seg">${CTABS.map(([v,l,i])=>`<button class="tab ${S.view===v?'on':''}" data-a="nav" data-v="${v}">${ic(i,15)}${l}</button>`).join('')}</div></div>`:'';
+  return `<div class="top ${tabs?'':'notabs'}"><button class="burger ${S.sideHidden?'show':''}" data-a="burger" title="Abrir barra lateral" aria-label="Abrir barra lateral">${ic('menu')}</button><div style="min-width:0"><div class="crumb">${crumb}</div><h1>${esc(title)}</h1></div><div class="grow"></div>
+  ${pick}${syncPill()}<button class="btn pri" data-a="newTask">${ic('plus')}Nuevo contenido</button></div>${tabs}`}
+function vToday(){vVision();const x=U._vp||{};const t0=todayS();const wk=addD(7);
+  const all=visAllTasks().filter(o=>o.t.date&&!visDone(o.p,o.t)).sort((a,b)=>byDate(a.t,b.t));
+  const late=all.filter(o=>o.t.date<t0),tod=all.filter(o=>o.t.date===t0),week=all.filter(o=>o.t.date>t0&&o.t.date<=wk);
+  const row=o=>`<div class="trow" data-a="visTask" data-p="${o.p.id}" data-id="${o.t.id}"><span class="tpe">${esc(o.p.emoji)}</span><span class="tt">${esc(o.t.title||'Sin título')}</span><span class="vmut">${o.t.date===t0?'Hoy':fmtD(o.t.date)}</span></div>`;
+  const grp=(l,a,c)=>a.length?`<div class="tgrp ${c||''}"><div class="tgl">${l}<span>${a.length}</span></div>${a.map(row).join('')}</div>`:'';
+  const n=late.length+tod.length+week.length;
+  const pub=`<div class="vglass"><div class="vrow"><h3>Para publicar</h3><button class="vbtn sm" data-a="nav" data-v="calendar">${ic('cal',14)}Calendario</button></div>
+    ${grp('Atrasado',late,'late')}${grp('Hoy',tod)}${grp('Próximos 7 días',week)}${n?'':'<p class="vmut">Nada programado para esta semana. Tu contenido con fecha aparece aquí.</p>'}</div>`;
+  const head=`<div class="vhero"><div class="vkick">${esc(x.hi||'')}${x.name?', '+esc(x.name):''}</div>
+    ${x.focus||`<p class="vmut">Elige una meta en foco en Visión para verla aquí cada día.</p><button class="vbtn sm" data-a="nav" data-v="vision">${ic('sparkle',14)}Ir a Visión</button>`}</div>`;
+  return `<div class="vis vtoday" style="--fc:${x.fc||'#ffffff'}">${x.prev||''}<div class="vtop">${head}${x.check||''}</div><div class="vgrid2">${pub}${x.week||''}</div></div>`}
+function vDocs(){return S.projects.map(p=>`<div class="sec"><div class="sech"><h3>${esc(p.emoji)} ${esc(p.name)} <span class="muted" style="font-weight:500;font-size:12.5px">${p.pages.length} ${p.pages.length===1?'página':'páginas'}</span></h3><button class="btn sm" data-a="docNew" data-p="${p.id}">${ic('plus',14)}Nueva página</button></div>
+  <div class="pages">${p.pages.map(g=>`<div class="card pagec" data-a="docOpen" data-p="${p.id}" data-id="${g.id}"><div class="pi">${esc(g.icon)}</div><div class="pt">${esc(g.title||'Sin título')}</div><div class="ps">${esc(docStrip(g.content))}</div><div class="muted" style="font-size:11.5px;margin-top:auto">Editado ${new Date(g.updated||Date.now()).toLocaleDateString('es',{day:'numeric',month:'short'})}</div></div>`).join('')||'<div class="muted" style="padding:6px 2px">Sin páginas todavía.</div>'}</div></div>`).join('')}
+function vResults(){const fb=filterBar('');const pub=vPub().replace(fb,'');
+  return `${vDash()}<div class="sec rsec"><div class="sech"><h3>${ic('layers',16)} Pilares</h3></div>${vPillars()}</div><div class="sec rsec"><div class="sech"><h3>${ic('check',16)} Publicados</h3></div>${pub}</div>`}
+function mSettings(){const p=P();const r=(a,m,i,t,d)=>`<button class="setr" data-a="${a}" ${m?`data-m="${m}"`:''}><span class="si">${ic(i)}</span><span class="st"><b>${t}</b><small>${d}</small></span></button>`;
+  return `<div class="modal"><div class="mhead"><h3>Ajustes</h3><button class="btn ghost sm icon" data-a="closeM" title="Cerrar">${ic('x')}</button></div>
+  <div class="setl">${r('pushM','props','sliders','Propiedades',`Estados, plataformas y campos de ${esc(p.emoji)} ${esc(p.name)}`)}${r('pushM','sync','cloud','Cuenta y nube',esc((SB.user&&SB.user.email)||'Tu cuenta'))}${r('asana','','inbox','Importar de Asana','Trae tareas desde un archivo de Asana')}${r('exportData','','download','Exportar copia','Descarga todo tu contenido en un archivo')}${r('importData','','upload','Restaurar copia','Carga un archivo que exportaste antes')}</div>
+  <div class="lbl">Tema</div>
+  <div class="themes">${[['minimal','Mínimo','linear-gradient(135deg,#050505 50%,#f4f4f5 50%)'],['light','Claro','linear-gradient(135deg,#fff 50%,#6c5ce7 50%)'],['dark','Oscuro','linear-gradient(135deg,#16171d 50%,#b14bf4 50%)'],['brand','Marca','linear-gradient(135deg,#0B1F1C 50%,#D6A431 50%)']].map(([k,l,g])=>`<button class="${(S.theme||'light')===k?'on':''}" data-a="theme" data-t="${k}" title="Tema ${l}"><span class="sw3" style="background:${g}"></span>${l}</button>`).join('')}</div></div>`}
+(function(){const _nav=A.nav,_ot=A.openTask,_th=A.theme,_ast=A.asana;
+  A.nav=function(el){let v=el.dataset.v;if(v==='content')v=U.ctab||'board';if(['board','list','calendar'].includes(v))U.ctab=v;S.view=v;U.side=false;U.selT.clear();navSave();renderApp();const vw=$('#view');if(vw)vw.scrollTop=0};
+  A.projOpen=function(el){S.cur=el.dataset.id;U.f='';U.q='';U.allP=false;S.view='overview';U.side=false;navSave();renderApp()};
+  A.docOpen=function(el){S.cur=el.dataset.p;S.pageId=el.dataset.id;S.view='page';U.side=false;navSave();renderApp()};
+  A.docNew=function(el){S.cur=el.dataset.p;A.newPage()};
+  A.openTask=function(el,e){const id=el.dataset.id;if(!task(id)){const pp=S.projects.find(x=>x.tasks.some(t=>t.id===id));if(pp){S.cur=pp.id;navSave();renderApp()}}return _ot(el,e)};
+  A.theme=function(el){_th(el);renderModal()};
+  A.asana=function(el){U.ms=[];return _ast(el)};
+  C.projSel=function(el){if(el.value==='*'){U.allP=true;U.f=''}else{U.allP=false;S.cur=el.value;U.f='';U.q=''}navSave();renderApp()};
+})();
+
 
 boot();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
