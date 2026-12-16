@@ -680,11 +680,6 @@ select.vinp{width:auto;max-width:42%}
 .vring svg{transform:rotate(-90deg);display:block}
 .vring .rb{stroke:rgba(255,255,255,.08)}.vring .rf{stroke:var(--c);transition:stroke-dashoffset .6s;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 55%,transparent))}
 .vring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:500;letter-spacing:-.4px}
-.vareas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
-.varea{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border:1px solid var(--vl);border-radius:20px;background:var(--vp);cursor:pointer;text-align:center;transition:border-color .15s}
-.varea:hover{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
-.varea .an{font-size:13.5px;font-weight:500}.varea .am{font-size:11.5px;color:var(--vm)}
-.varea.add{border-style:dashed;justify-content:center;color:var(--vm);font-size:13px;background:transparent}
 /* vision board */
 .vchips{display:flex;gap:6px;flex-wrap:wrap}
 .vchip{padding:6px 12px;border-radius:99px;border:1px solid var(--vl);background:transparent;color:var(--vm);font-size:12.5px;cursor:pointer}
@@ -724,12 +719,6 @@ select.vinp{width:auto;max-width:42%}
 .vnode.flag .vpin{border-style:dashed}
 /* números */
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.vmet{cursor:pointer;position:relative;overflow:hidden}
-.vmet:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
-.vml{font-size:13px;color:var(--vm)}
-.vmv{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:34px;font-weight:300;letter-spacing:-1px;margin-top:4px}
-.vmv small{font-size:14px;color:var(--vm);letter-spacing:0}
-.vspark{display:block;width:100%;height:34px;margin-top:6px}
 .vgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
 .vstep{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--vl)}
 .vstep:first-of-type{border-top:0}.vstep.done .vsx>div:first-child{text-decoration:line-through;color:var(--vm)}
@@ -749,6 +738,38 @@ select.vinp{width:auto;max-width:42%}
 .vsw button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer}
 .vsw button.on{border-color:var(--text,#111);box-shadow:0 0 0 2px var(--bg,#fff) inset}
 .vphoto{width:100%;height:150px;border-radius:14px;background:#111 center/cover;margin-bottom:8px;display:grid;place-items:center;color:#888;font-size:13px}
+/* minimal */
+.vis{background:radial-gradient(900px 380px at 80% -180px,color-mix(in srgb,var(--fc) 9%,transparent),transparent 70%),#050505;padding:34px}
+.vglass{background:transparent}
+.vsech h3{font-size:19px}
+.vsec{margin-bottom:38px}
+.vfocus{border:0;background:transparent;padding:0;margin-top:26px}
+.ven button{width:34px;height:34px;font-size:13px}
+.vareas{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 34px}
+.vat{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:99px;border:1px solid var(--vl);background:transparent;color:var(--vt);font-size:13px;cursor:pointer;transition:border-color .15s}
+.vat:hover{border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.vat i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.vat span{color:var(--vm);font-size:12px}
+.vat.add{padding:7px 10px;color:var(--vm)}
+.vmapw{padding:4px 0 0}
+/* números */
+.vnums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.vnum{position:relative;border:1px solid var(--vl);border-radius:22px;padding:18px 18px 16px;cursor:pointer;background:linear-gradient(180deg,color-mix(in srgb,var(--c) 7%,transparent),transparent 70%);display:flex;flex-direction:column;min-height:170px;transition:border-color .15s}
+.vnum:hover{border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+.vnum.big{grid-column:span 2}
+.vnh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vnl{font-size:11px;text-transform:uppercase;letter-spacing:1.3px;color:var(--vm);font-weight:600}
+.vnd{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:99px}
+.vnd.up{color:#4ade80;background:rgba(74,222,128,.1)}.vnd.down{color:#f87171;background:rgba(248,113,113,.1)}
+.vnv{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:40px;font-weight:300;letter-spacing:-1.4px;line-height:1;margin:14px 0 auto;color:#fff}
+.vnum.big .vnv{font-size:56px;letter-spacing:-2px}
+.vnv span{font-size:13px;color:var(--vm);letter-spacing:0;margin-left:6px;font-weight:400}
+.vchart{display:block;width:calc(100% + 4px);margin:12px -2px 8px}
+.vtrack{height:3px;border-radius:99px;background:rgba(255,255,255,.08);margin:18px 0 12px;overflow:hidden}
+.vtrack i{display:block;height:100%;background:var(--c);border-radius:99px}
+.vnf{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--vm)}
+@media (max-width:980px){.vnums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.vnum{min-height:150px}.vnv{font-size:32px}.vnum.big .vnv{font-size:44px}}
 @media (max-width:760px){.vis{padding:20px 16px;border-radius:22px;margin:-4px -4px 0}.vtop{grid-template-columns:1fr}.vn{font-size:30px}select.vinp{max-width:38%}.vfocus{flex-direction:row;align-items:flex-start}.vnode{width:120px}.vboard{grid-template-columns:1fr 1fr}.vcov{height:120px}}
 @media (max-width:420px){.vboard{grid-template-columns:1fr}}
 </style>
@@ -1856,6 +1877,11 @@ function vRing(p,size,sw,label,fs){const r=(size-sw)/2,c=2*Math.PI*r,o=c*(1-(p==
 function vSpark(h){if(!h||h.length<2)return '';const v=h.slice(-12).map(x=>+x.v||0);const mn=Math.min(...v),mx=Math.max(...v),rg=mx-mn||1;const W=200,H=34;
   const pts=v.map((y,i)=>`${(i/(v.length-1)*W).toFixed(1)},${(H-3-(y-mn)/rg*(H-6)).toFixed(1)}`).join(' ');
   return `<svg class="vspark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" style="stroke:var(--c)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+function vChart(h,id,H){if(!h||h.length<2)return '';const v=h.map(x=>+x.v||0);const mn=Math.min(...v),mx=Math.max(...v),rg=mx-mn||1;const W=300;
+  const X=i=>i/(v.length-1)*W,Y=y=>H-4-(y-mn)/rg*(H-14);let d=`M${X(0).toFixed(1)},${Y(v[0]).toFixed(1)}`;
+  for(let i=1;i<v.length;i++){const cx=((X(i-1)+X(i))/2).toFixed(1);d+=` C${cx},${Y(v[i-1]).toFixed(1)} ${cx},${Y(v[i]).toFixed(1)} ${X(i).toFixed(1)},${Y(v[i]).toFixed(1)}`}
+  const gid='vg'+String(id).replace(/[^a-z0-9]/gi,'');
+  return `<svg class="vchart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="height:${H}px"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--c);stop-opacity:.32"/><stop offset="1" style="stop-color:var(--c);stop-opacity:0"/></linearGradient></defs><path d="${d} L${W},${H} L0,${H} Z" fill="url(#${gid})"/><path d="${d}" fill="none" style="stroke:var(--c)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg>`}
 function vVision(){visNorm();const v=S.vision;const t0=todayS();const name=(S.userName||'').split(' ')[0];
   const h=new Date().getHours();const hi=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';
   const today=v.checkins.find(c=>c.d===t0);const streak=visStreak();
@@ -1877,8 +1903,7 @@ function vVision(){visNorm();const v=S.vision;const t0=todayS();const name=(S.us
       <div class="vlbl">¿Qué hiciste hoy por tu meta?</div><input class="vinp" id="visDid" data-i="visDid" value="${esc(U.visDid||'')}" placeholder="Ej: grabé 2 reels del kit">
       <div class="vlbl">¿Cuál es tu una acción de mañana?</div><input class="vinp" id="visNext" data-i="visNext" value="${esc(U.visNext||'')}" placeholder="Ej: publicar el reel EDITA">
       <button class="vbtn pri" data-a="visCheck">${ic('check',14)}Guardar check-in</button></div>`;
-  const areas=`<div class="vsec"><div class="vsech"><h3>Mis áreas</h3><span class="vmut">Cada área tiene su color. Toca una para cambiarla.</span></div>
-    <div class="vareas">${v.areas.map(a=>{const n=v.goals.filter(g=>g.areaId===a.id).length;return `<div class="varea" style="--c:${vCol(a.color)}" data-a="pushM" data-m="area" data-id="${a.id}">${vRing(visAreaProg(a),74,7,null,16)}<div class="an">${esc(a.emoji)} ${esc(a.name)}</div><div class="am">${n} ${n===1?'meta':'metas'}</div></div>`}).join('')}<button class="varea add" data-a="visNewArea">${ic('plus',14)} Área</button></div></div>`;
+  const areas=`<div class="vareas">${v.areas.map(a=>{const p=visAreaProg(a);return `<button class="vat" style="--c:${vCol(a.color)}" data-a="pushM" data-m="area" data-id="${a.id}"><i></i>${esc(a.name)}<span>${p==null?'':Math.round(p*100)+'%'}</span></button>`}).join('')}<button class="vat add" data-a="visNewArea" title="Nueva área">${ic('plus',13)}</button></div>`;
   const hz=U.visHz||'all';const bgs=v.goals.filter(g=>hz==='all'||g.horizon===hz);
   const card=g=>{const a=visAreaOf(g);const p=visGoalProg(g);const tm=visTime(g);const pc=visGoalPace(g);const ph=vPhoto(g.photo);
     const open=visAllTasks().filter(x=>x.t.goal===g.id&&!visDone(x.p,x.t)).length;
@@ -1892,16 +1917,19 @@ function vVision(){visNorm();const v=S.vision;const t0=todayS();const name=(S.us
   const mg=visGoal(U.visMapG)||fg;
   const map=mg?(()=>{const a=visAreaOf(mg);const mi=mg.milestones||[];const hereI=mi.findIndex(x=>!x.done);
     return `<div class="vsec" style="--c:${vCol(a.color)}"><div class="vsech"><h3>El mapa del camino</h3><select class="vinp" data-c="visMapG">${v.goals.map(g=>`<option value="${g.id}" ${g.id===mg.id?'selected':''}>${esc(g.title)}</option>`).join('')}</select></div>
-      <div class="vglass"><div class="vmap"><div class="vpath">${mi.map((x,i)=>`<div class="vnode ${x.done?'done':''} ${i===hereI?'here':''}"><button class="vpin" data-a="visMs" data-g="${mg.id}" data-id="${x.id}" title="${x.done?'Marcar pendiente':'Marcar hecha'}">${x.done?ic('check',14):i+1}</button>${i===hereI?'<div class="vhere">Estás aquí</div>':''}<div class="vnt">${esc(x.t)}</div><button class="vx" data-a="visMsDel" data-g="${mg.id}" data-id="${x.id}" title="Quitar">${ic('x',11)}</button></div>`).join('')}
+      <div class="vmapw"><div class="vmap"><div class="vpath">${mi.map((x,i)=>`<div class="vnode ${x.done?'done':''} ${i===hereI?'here':''}"><button class="vpin" data-a="visMs" data-g="${mg.id}" data-id="${x.id}" title="${x.done?'Marcar pendiente':'Marcar hecha'}">${x.done?ic('check',14):i+1}</button>${i===hereI?'<div class="vhere">Estás aquí</div>':''}<div class="vnt">${esc(x.t)}</div><button class="vx" data-a="visMsDel" data-g="${mg.id}" data-id="${x.id}" title="Quitar">${ic('x',11)}</button></div>`).join('')}
         <div class="vnode flag ${mi.length&&hereI===-1?'done':''}"><div class="vpin">🏁</div>${mi.length&&hereI===-1?'<div class="vhere">¡Llegaste!</div>':''}<div class="vnt">${esc(mg.title)}</div></div></div></div>
       ${mi.length?'':'<p class="vmut">Divide esta meta en etapas. Cada etapa que termines llena el camino.</p>'}
       <div class="vadd"><input class="vinp" id="visMsIn" data-i="visMsIn" data-k="visMsEnter" value="${esc(U.visMsIn||'')}" placeholder="Nueva etapa, ej: página de venta lista"><button class="vbtn" data-a="visMsAdd">${ic('plus',14)}</button></div></div></div>`})():'';
-  const metCard=m=>{const pc=visPace(m);const g=visGoal(m.goalId);const a=visAreaOf(g);const pct=pc.pr!=null?Math.max(0,Math.min(100,Math.round(pc.pr*100))):0;
-    return `<div class="vglass vmet" style="--c:${vCol(a.color)}" data-a="pushM" data-m="metric" data-id="${m.id}"><div class="vml">${esc(m.name)}</div>
-      <div class="vmv">${numF(m.current)}<small>${m.target!=null&&m.target!==''?' / '+numF(m.target):''} ${esc(m.unit||'')}</small></div>
-      ${vSpark(m.hist)}<div class="vbar"><i style="width:${pct}%"></i></div><div class="vmeta">${vDot(pc.k)}${esc(pc.l)}${g?`<span>${esc(a.emoji)} ${esc(g.title)}</span>`:''}</div></div>`};
+  const metCard=(m,i)=>{const pc=visPace(m);const g=visGoal(m.goalId);const a=visAreaOf(g);const pct=pc.pr!=null?Math.max(0,Math.min(100,Math.round(pc.pr*100))):null;
+    const h=(m.hist||[]).slice(-12);const dl=h.length>1?(+h[h.length-1].v)-(+h[h.length-2].v):null;const hasT=m.target!=null&&m.target!=='';
+    return `<div class="vnum ${i===0?'big':''}" style="--c:${vCol(a.color)}" data-a="pushM" data-m="metric" data-id="${m.id}">
+      <div class="vnh"><span class="vnl">${esc(m.name)}</span>${dl!=null&&dl!==0?`<span class="vnd ${dl>0?'up':'down'}">${dl>0?'↑':'↓'} ${numF(Math.abs(dl))}</span>`:''}</div>
+      <div class="vnv">${numF(m.current)}<span>${hasT?'/ '+numF(m.target)+' ':''}${esc(m.unit||'')}</span></div>
+      ${vChart(h,m.id,i===0?90:56)||`<div class="vtrack"><i style="width:${pct||0}%"></i></div>`}
+      <div class="vnf"><span>${pct!=null?pct+'% de la meta':esc(pc.l)}</span>${pct!=null?`<span>${vDot(pc.k)} ${esc(pc.l)}</span>`:''}</div></div>`};
   const mets=`<div class="vsec"><div class="vsech"><h3>Mis números</h3><button class="vbtn sm" data-a="visNewMetric">${ic('plus',14)}Número</button></div>
-    <div class="vgrid">${v.metrics.map(metCard).join('')||'<p class="vmut">Agrega los números que te dicen si avanzas.</p>'}</div></div>`;
+    <div class="vnums">${v.metrics.map(metCard).join('')||'<p class="vmut">Agrega los números que te dicen si avanzas.</p>'}</div></div>`;
   const st=v.week.steps;const gOpts=sel=>`<option value="">Sin meta</option>`+v.goals.map(g=>`<option value="${g.id}" ${sel===g.id?'selected':''}>${esc(g.title)}</option>`).join('');
   const week=`<div class="vglass"><div class="vrow"><h3>El camino de esta semana</h3><span class="vmut">${st.filter(s=>s.done).length}/${st.length} hechos</span></div>
     ${st.map(s=>{const g=visGoal(s.goalId);return `<div class="vstep ${s.done?'done':''}" style="--c:${g?vCol(visAreaOf(g).color):'#ffffff'}"><button class="vck" data-a="visStep" data-id="${s.id}">${s.done?ic('check',13):''}</button><div class="vsx"><div>${esc(s.t)}</div>${g||s.carried?`<div class="vmut">${g?esc(g.title):''}${s.carried?(g?' · ':'')+'viene de la semana pasada':''}</div>`:''}</div><button class="vx" data-a="visStepDel" data-id="${s.id}" title="Quitar">${ic('x',13)}</button></div>`}).join('')||'<p class="vmut">Elige 3 pasos que te acerquen a tus metas esta semana.</p>'}
