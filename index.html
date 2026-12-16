@@ -639,66 +639,118 @@ body.dg-on,body.dg-on *{cursor:grabbing!important;user-select:none!important;-we
 .ov.drawer.full.anim .modal{animation:popIn .2s ease}
 @media (max-width:760px){.tbar{top:58px;overflow-x:auto;flex-wrap:nowrap}.tbar button{flex:none}.ov.drawer .mhead .btn.sm:not(.icon){padding:6px 8px;font-size:12px}}
 /* ---------- Visión ---------- */
-.vis{--vt:#f5efe9;--vm:#a89c93;--vl:rgba(255,255,255,.08);--vp:rgba(255,255,255,.045);color:var(--vt);background:radial-gradient(760px 420px at 85% -120px,rgba(255,110,20,.30),transparent 70%),radial-gradient(520px 340px at -10% 35%,rgba(255,122,26,.10),transparent 70%),#0f0b08;border-radius:30px;padding:30px;margin:-6px -6px 0;min-height:calc(100% + 12px);font-family:Inter,system-ui,sans-serif}
-.vis h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:500;font-size:15px;margin:0;letter-spacing:-.1px;color:var(--vt)}
+.vis{--vt:#f4f4f5;--vm:#8b8b93;--vl:rgba(255,255,255,.09);--vp:rgba(255,255,255,.035);--fc:#a78bfa;color:var(--vt);background:radial-gradient(900px 420px at 80% -160px,color-mix(in srgb,var(--fc) 16%,transparent),transparent 70%),#050505;border-radius:28px;padding:30px;margin:-6px -6px 0;min-height:calc(100% + 12px);font-family:Inter,system-ui,sans-serif}
+.vis h3{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:500;font-size:15px;margin:0;color:var(--vt)}
 .vis .vmut{color:var(--vm);font-size:12.5px}
 .vis .vnote{margin:2px 0 12px}
-.vprev{display:flex;gap:8px;align-items:center;background:rgba(255,140,40,.14);border:1px solid rgba(255,140,40,.35);color:#ffc89a;border-radius:16px;padding:10px 14px;margin-bottom:18px;font-size:13px}
-.vtop{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px;align-items:stretch;margin-bottom:26px}
-.vhero{padding:8px 4px}
-.vkick{color:#ff9a4d;font-size:13px;font-weight:600;text-transform:capitalize;letter-spacing:.2px}
-.vn{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:300;font-size:clamp(28px,4.1vw,48px);line-height:1.08;letter-spacing:-1.4px;margin:10px 0 12px;cursor:pointer;color:var(--vt)}
-.vph{color:var(--vm)}
-.vwhy{color:#d8cbc1;font-size:15px;line-height:1.5;margin:0 0 16px;max-width:620px}
-.vglass{background:var(--vp);border:1px solid var(--vl);border-radius:26px;padding:20px 22px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 20px 50px -28px rgba(0,0,0,.8)}
+.vprev{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.05);border:1px solid var(--vl);color:#d4d4d8;border-radius:14px;padding:10px 14px;margin-bottom:18px;font-size:13px}
+.vtop{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px;align-items:stretch;margin-bottom:30px}
+.vkick{color:var(--vm);font-size:13px;font-weight:500;text-transform:capitalize}
+.vn{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-weight:300;font-size:clamp(28px,4.2vw,52px);line-height:1.05;letter-spacing:-1.6px;margin:10px 0 10px;cursor:pointer;color:#fff}
+.vph{color:#52525b}
+.vwhy{color:#a1a1aa;font-size:15px;line-height:1.5;margin:0 0 14px;max-width:620px}
+.vglass{background:var(--vp);border:1px solid var(--vl);border-radius:22px;padding:20px 22px}
 .vrow{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
-.vbtn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:99px;border:1px solid var(--vl);background:rgba(255,255,255,.07);color:var(--vt);font-weight:600;font-size:13px;cursor:pointer;backdrop-filter:blur(10px);transition:background .15s,transform .15s}
+.vbtn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;border-radius:99px;border:1px solid var(--vl);background:rgba(255,255,255,.06);color:var(--vt);font-weight:500;font-size:13px;cursor:pointer;transition:background .15s,transform .15s}
 .vbtn:hover{background:rgba(255,255,255,.12)}.vbtn:active{transform:scale(.97)}
 .vbtn.sm{padding:6px 12px;font-size:12.5px}
-.vbtn.pri{background:linear-gradient(135deg,#ff5a0a,#ff9a3c);border-color:transparent;color:#1a0d04;width:100%;justify-content:center;margin-top:14px}
+.vbtn.pri{background:#fff;border-color:#fff;color:#000;width:100%;justify-content:center;margin-top:14px;font-weight:600}
+.vbtn.pri:hover{background:#e4e4e7}
 .vlbl{font-size:12.5px;color:var(--vm);margin:12px 0 6px}
-.vinp{width:100%;padding:10px 14px;border-radius:14px;border:1px solid var(--vl);background:rgba(0,0,0,.25);color:var(--vt);outline:none;font-size:14px}
-.vinp:focus{border-color:rgba(255,140,40,.6);box-shadow:0 0 0 3px rgba(255,120,30,.15)}
+.vinp{width:100%;padding:10px 14px;border-radius:12px;border:1px solid var(--vl);background:rgba(255,255,255,.03);color:var(--vt);outline:none;font-size:14px}
+.vinp:focus{border-color:rgba(255,255,255,.35)}
 select.vinp{width:auto;max-width:42%}
 .vinp option{color:#111}
-.ven{display:flex;gap:8px}.ven button{width:40px;height:40px;border-radius:50%;border:1px solid var(--vl);background:rgba(255,255,255,.05);color:var(--vt);font-weight:600;cursor:pointer}
-.ven button.on{background:linear-gradient(135deg,#ff5a0a,#ffb04d);color:#1a0d04;border-color:transparent;box-shadow:0 0 18px rgba(255,120,30,.45)}
-.vstreak{font-size:12.5px;color:#ffb27a;font-weight:600;white-space:nowrap}
+.ven{display:flex;gap:8px}.ven button{width:40px;height:40px;border-radius:50%;border:1px solid var(--vl);background:transparent;color:var(--vt);font-weight:600;cursor:pointer}
+.ven button.on{background:#fff;color:#000;border-color:#fff}
+.vstreak{font-size:12.5px;color:#e4e4e7;font-weight:600;white-space:nowrap}
 .vcheck.done p{margin:6px 0;font-size:13.5px;line-height:1.45}
-.vsec{margin-bottom:26px}.vsech{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.vsech h3{font-size:20px;font-weight:300;letter-spacing:-.4px}
-.vcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.vcol{display:flex;flex-direction:column;gap:10px}
-.vhz{font-size:11.5px;text-transform:uppercase;letter-spacing:1.4px;color:#ff9a4d;font-weight:700}
-.vgoal{background:var(--vp);border:1px solid var(--vl);border-radius:22px;padding:16px 18px;cursor:pointer;transition:border-color .15s,transform .15s}
-.vgoal:hover{border-color:rgba(255,140,40,.45);transform:translateY(-1px)}
+.vsec{margin-bottom:30px}.vsech{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.vsech h3{font-size:22px;font-weight:300;letter-spacing:-.5px}
+.vsech .vmut{flex:1 1 auto}
+/* foco */
+.vfocus{display:flex;gap:18px;align-items:center;margin-top:16px;padding:16px 18px;border:1px solid var(--vl);border-radius:22px;background:var(--vp);cursor:pointer}
+.vfocus:hover{border-color:color-mix(in srgb,var(--c) 50%,transparent)}
+.vfk{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--c);font-weight:700}
+.vft{font-size:17px;font-weight:500;line-height:1.3;margin:4px 0 6px}
+.vfn{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px}
+.vfn div{font-size:12px;color:var(--vm)}.vfn b{display:block;font-size:20px;font-weight:400;color:#fff;letter-spacing:-.4px}
+/* anillos */
+.vring{position:relative;flex:none;display:grid;place-items:center}
+.vring svg{transform:rotate(-90deg);display:block}
+.vring .rb{stroke:rgba(255,255,255,.08)}.vring .rf{stroke:var(--c);transition:stroke-dashoffset .6s;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--c) 55%,transparent))}
+.vring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:500;letter-spacing:-.4px}
+.vareas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.varea{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 10px;border:1px solid var(--vl);border-radius:20px;background:var(--vp);cursor:pointer;text-align:center;transition:border-color .15s}
+.varea:hover{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.varea .an{font-size:13.5px;font-weight:500}.varea .am{font-size:11.5px;color:var(--vm)}
+.varea.add{border-style:dashed;justify-content:center;color:var(--vm);font-size:13px;background:transparent}
+/* vision board */
+.vchips{display:flex;gap:6px;flex-wrap:wrap}
+.vchip{padding:6px 12px;border-radius:99px;border:1px solid var(--vl);background:transparent;color:var(--vm);font-size:12.5px;cursor:pointer}
+.vchip.on{background:#fff;color:#000;border-color:#fff}
+.vboard{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.vcard{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--vl);background:#0b0b0c;cursor:pointer;display:flex;flex-direction:column;transition:transform .15s,border-color .15s}
+.vcard:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--c) 60%,transparent)}
+.vcov{height:150px;position:relative;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 70%,#000),color-mix(in srgb,var(--c) 18%,#000));display:grid;place-items:center;font-size:54px}
+.vcov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vcov:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(0,0,0,.75))}
+.vcov .vtag{position:absolute;left:12px;top:12px;z-index:1;font-size:11px;font-weight:600;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.55);color:#fff;backdrop-filter:blur(8px)}
+.vcov .vring{position:absolute;right:10px;bottom:10px;z-index:1}
+.vcb{padding:14px 16px 16px}
 .vgt{font-size:15px;font-weight:500;line-height:1.3;margin-bottom:8px}
-.vempty{border:1px dashed var(--vl);background:transparent;color:var(--vm);border-radius:22px;padding:16px;text-align:left;cursor:pointer;font-size:13px}
-.vbar{height:10px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 8px}
-.vbar.thin{height:5px;margin:8px 0 10px}
-.vbar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff4d00,#ff8a2a 55%,#ffd28a);box-shadow:0 0 14px rgba(255,120,30,.55);transition:width .5s}
+.varc{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--vm)}
+.varc i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block}
+.vcard.add{border-style:dashed;background:transparent;display:grid;place-items:center;min-height:200px;color:var(--vm);font-size:13.5px}
+.vbar{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 8px}
+.vbar.thin{height:4px;margin:8px 0 10px}
+.vbar>i{display:block;height:100%;border-radius:99px;background:var(--c,#fff);transition:width .5s}
 .vmeta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:12.5px;color:var(--vm)}
-.vdot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:-6px;background:#7c736d}
-.vdot.ok{background:#3ddc84;box-shadow:0 0 8px #3ddc84}.vdot.warn{background:#ffb020;box-shadow:0 0 8px #ffb020}.vdot.bad{background:#ff5a4e;box-shadow:0 0 8px #ff5a4e}
+.vdot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:-6px;background:#71717a}
+.vdot.ok{background:#4ade80}.vdot.warn{background:#facc15}.vdot.bad{background:#f87171}
+/* mapa */
+.vmap{overflow-x:auto;padding:6px 2px 4px}
+.vpath{display:flex;align-items:flex-start;min-width:max-content;position:relative}
+.vnode{width:150px;flex:none;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;gap:10px}
+.vnode:before{content:"";position:absolute;top:17px;left:-50%;right:50%;height:3px;background:rgba(255,255,255,.1)}
+.vnode.done:before,.vnode.here:before{background:var(--c)}
+.vnode:first-child:before{display:none}
+.vpin{width:36px;height:36px;border-radius:50%;border:2px solid rgba(255,255,255,.18);background:#050505;display:grid;place-items:center;z-index:1;cursor:pointer;color:#000;font-size:13px;font-weight:700}
+.vnode.done .vpin{background:var(--c);border-color:var(--c)}
+.vnode.here .vpin{border-color:var(--c);box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent);color:var(--c)}
+.vnt{font-size:13px;line-height:1.35;padding:0 8px}.vnode.done .vnt{color:var(--vm)}
+.vhere{font-size:10.5px;text-transform:uppercase;letter-spacing:1.2px;color:var(--c);font-weight:700}
+.vnode .vx{position:absolute;top:-6px;right:28px}
+.vnode.flag .vpin{border-style:dashed}
+/* números */
 .vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
-.vmet{cursor:pointer}.vml{font-size:13px;color:var(--vm)}
+.vmet{cursor:pointer;position:relative;overflow:hidden}
+.vmet:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--c)}
+.vml{font-size:13px;color:var(--vm)}
 .vmv{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:34px;font-weight:300;letter-spacing:-1px;margin-top:4px}
 .vmv small{font-size:14px;color:var(--vm);letter-spacing:0}
+.vspark{display:block;width:100%;height:34px;margin-top:6px}
 .vgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-bottom:14px}
 .vstep{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--vl)}
 .vstep:first-of-type{border-top:0}.vstep.done .vsx>div:first-child{text-decoration:line-through;color:var(--vm)}
 .vsx{flex:1;min-width:0;font-size:14px}
-.vck{width:24px;height:24px;border-radius:50%;border:1.5px solid rgba(255,140,40,.6);background:transparent;color:#1a0d04;display:grid;place-items:center;cursor:pointer;flex:none}
-.vstep.done .vck{background:linear-gradient(135deg,#ff5a0a,#ffb04d);border-color:transparent}
+.vck{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--c,rgba(255,255,255,.4));background:transparent;color:#000;display:grid;place-items:center;cursor:pointer;flex:none}
+.vstep.done .vck{background:var(--c,#fff);border-color:transparent}
 .vx{background:transparent;border:0;color:var(--vm);cursor:pointer;padding:2px;opacity:.6}.vx:hover{opacity:1}
 .vadd{display:flex;gap:8px;margin-top:12px;align-items:center}.vadd .vbtn{padding:9px 12px}
 .vbig{font-family:"Plus Jakarta Sans",Inter,sans-serif;font-size:40px;font-weight:300;letter-spacing:-1px;margin-bottom:10px}
 .vbig small{font-size:13.5px;color:var(--vm);letter-spacing:0}
 .vtask{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--vl);cursor:pointer;font-size:13.5px}
-.vtask:hover span:first-child{color:#ffb27a}
+.vtask:hover span:first-child{color:#fff;text-decoration:underline}
 .vwin{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--vl);font-size:13.5px}
 .vwin:first-of-type{border-top:0}
-@media (max-width:760px){.vis{padding:20px 16px;border-radius:24px;margin:-4px -4px 0}.vtop{grid-template-columns:1fr}.vcols{grid-template-columns:1fr}.vn{font-size:30px}select.vinp{max-width:38%}}
+/* modales de visión */
+.vsw{display:flex;flex-wrap:wrap;gap:8px}
+.vsw button{width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer}
+.vsw button.on{border-color:var(--text,#111);box-shadow:0 0 0 2px var(--bg,#fff) inset}
+.vphoto{width:100%;height:150px;border-radius:14px;background:#111 center/cover;margin-bottom:8px;display:grid;place-items:center;color:#888;font-size:13px}
+@media (max-width:760px){.vis{padding:20px 16px;border-radius:22px;margin:-4px -4px 0}.vtop{grid-template-columns:1fr}.vn{font-size:30px}select.vinp{max-width:38%}.vfocus{flex-direction:row;align-items:flex-start}.vnode{width:120px}.vboard{grid-template-columns:1fr 1fr}.vcov{height:120px}}
+@media (max-width:420px){.vboard{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1084,7 +1136,7 @@ function mRes(){return `<div class="modal"><div class="mhead"><h3>Añadir recurs
   <div class="field"><label>Nota (opcional)</label><input class="inp" id="resN"></div>
   <div class="mfoot"><span></span><button class="btn pri" data-a="resSave">Guardar</button></div></div>`}
 function renderModal(){const r=$('#modal-root');const m=U.ms[U.ms.length-1];if(!m){r.innerHTML='';return}
-  const f={vis:mVis,goal:mGoal,metric:mMetric,task:mTask,props:mProps,newprop:mNewProp,pillar:mPillar,res:mRes,asana:mAsana,sync:mSync}[m.m];const html=f?f(m):'';
+  const f={vis:mVis,goal:mGoal,metric:mMetric,area:mArea,task:mTask,props:mProps,newprop:mNewProp,pillar:mPillar,res:mRes,asana:mAsana,sync:mSync}[m.m];const html=f?f(m):'';
   if(!html){U.ms.pop();return renderModal()}
   const a=document.activeElement;const id=a&&a.id&&r.contains(a)?a.id:null;let s1=null,s2=null;try{s1=a.selectionStart;s2=a.selectionEnd}catch(e){}
   const old=r.querySelector('.ov');const key=m.m+(m.id||'');const same=old&&old.dataset.k===key;const scr=same?old.scrollTop:0;
@@ -1746,23 +1798,42 @@ let lastM=isM();window.addEventListener('resize',()=>{const m=isM();if(m!==lastM
 const PROD_HOSTS=['contentstudio-seven.vercel.app','localhost','127.0.0.1'];
 const PREVIEW=!PROD_HOSTS.includes(location.hostname)&&/^https?:$/.test(location.protocol);
 const HZ=[['3y','3 años'],['1y','1 año'],['90d','90 días']];
-function visSeed(){const g=(title,horizon,start,end)=>({id:uid(),title,horizon,start:start||'',end:end||'',projectId:''});
+const hzL=k=>(HZ.find(x=>x[0]===k)||[0,''])[1];
+const VCOLORS=['#a78bfa','#34d399','#60a5fa','#f472b6','#fbbf24','#22d3ee','#fb7185','#a3e635','#e879f9','#f97316','#94a3b8','#ffffff'];
+function visAreasSeed(){const a=(name,emoji,color)=>({id:uid(),name,emoji,color});
+  return [a('Marca personal','🎥','#a78bfa'),a('Dinero','💵','#34d399'),a('Páginas de Facebook','📘','#60a5fa'),a('Familia','🏡','#f472b6'),a('Crecimiento','🧠','#fbbf24'),a('Salud','💪','#22d3ee')]}
+function visGuessArea(t,areas){const s=(t||'').toLowerCase();const by=n=>(areas.find(a=>a.name===n)||{}).id||'';
+  if(/facebook/.test(s))return by('Páginas de Facebook');if(/marca|contenido|reel|youtube/.test(s))return by('Marca personal');
+  if(/ingl[eé]s|aprend|leer|curso/.test(s))return by('Crecimiento');if(/familia|casa|hija|esposa/.test(s))return by('Familia');
+  if(/salud|gym|peso|correr|dormir/.test(s))return by('Salud');if(/\$|ingreso|fondo|dinero|ahorro|venta|deuda/.test(s))return by('Dinero');return ''}
+const vMs=t=>({id:uid(),t,done:false});
+function visSeed(){const areas=visAreasSeed();const g=(title,horizon,start,end)=>({id:uid(),title,horizon,start:start||'',end:end||'',projectId:'',areaId:visGuessArea(title,areas),photo:'',milestones:[]});
   const g90=g('Plan de 90 días: vender el Kit Inicial con mi marca personal','90d','2026-12-13','2027-03-12');
+  g90.milestones=[vMs('Mes 1: oferta y página de venta listas'),vMs('Mes 2: primeras ventas'),vMs('Mes 3: crecer con contenido')];
   const g10=g('Llegar a $10k al mes','1y','2026-12-13','');
   const gFb=g('Segundo ingreso con mis páginas de Facebook','1y','2026-12-13','');
   const gEm=g('Fondo de emergencia','1y','2026-12-13','');
   const gEn=g('Mejorar mi inglés','1y','2026-12-13','');
   const m=(name,unit,goalId,target)=>({id:uid(),name,unit,start:0,target:target==null?null:target,current:0,goalId,hist:[]});
-  return {north:'',why:'',seeded:true,goals:[g90,g10,gFb,gEm,gEn],
+  return {north:'',why:'',seeded:true,mapSeeded:true,focus:g90.id,areas,goals:[g90,g10,gFb,gEm,gEn],
     metrics:[m('Ventas del Kit Inicial','ventas',g90.id),m('Comentarios EDITA','comentarios',g90.id),m('Miembros de la comunidad','personas',g90.id),m('Ingreso del mes','US$',g10.id,10000)],
     week:{start:visMonday(),steps:[]},checkins:[],wins:[]}}
 function visMonday(d){d=d?parseD(d):new Date();const k=(d.getDay()+6)%7;d.setDate(d.getDate()-k);return iso(d)}
 function visNorm(){if(!S)return;if(!S.vision||typeof S.vision!=='object')S.vision=visSeed();const v=S.vision;
   ['goals','metrics','checkins','wins'].forEach(k=>{if(!Array.isArray(v[k]))v[k]=[]});
+  if(!Array.isArray(v.areas)){v.areas=visAreasSeed();v.goals.forEach(g=>{if(!g.areaId)g.areaId=visGuessArea(g.title,v.areas)})}
+  v.goals.forEach(g=>{if(!Array.isArray(g.milestones))g.milestones=[];if(typeof g.photo!=='string')g.photo=''});
+  if(!v.mapSeeded){v.mapSeeded=true;const g90=v.goals.find(g=>g.horizon==='90d');if(v.seeded&&g90&&!g90.milestones.length)g90.milestones=[vMs('Mes 1: oferta y página de venta listas'),vMs('Mes 2: primeras ventas'),vMs('Mes 3: crecer con contenido')]}
   if(!v.week||typeof v.week!=='object')v.week={start:visMonday(),steps:[]};if(!Array.isArray(v.week.steps))v.week.steps=[];
   const mon=visMonday();if(v.week.start!==mon){const left=v.week.steps.filter(s=>!s.done).map(s=>Object.assign({},s,{carried:true}));v.week={start:mon,steps:left}}}
 const visGoal=id=>(S.vision.goals||[]).find(g=>g.id===id);
 const visMetric=id=>(S.vision.metrics||[]).find(m=>m.id===id);
+const visArea=id=>(S.vision.areas||[]).find(a=>a.id===id);
+const VNOAREA={id:'',name:'Sin área',emoji:'✨',color:'#a1a1aa'};
+const visAreaOf=g=>(g&&visArea(g.areaId))||VNOAREA;
+const vCol=c=>/^#[0-9a-fA-F]{3,8}$/.test(c||'')?c:'#a1a1aa';
+const vPhoto=p=>/^(data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+|https:\/\/[^\s"'<>]+)$/.test(p||'')?p:'';
+function visFocus(){const v=S.vision;return visGoal(v.focus)||v.goals.find(g=>g.horizon==='90d')||v.goals[0]||null}
 const dayN=(a,b)=>Math.round((parseD(b)-parseD(a))/864e5);
 const numF=n=>{n=+n||0;return Math.abs(n)>=1000?n.toLocaleString('es'):String(Math.round(n*100)/100)};
 function visTime(g){if(!g||!g.start||!g.end)return null;const t0=todayS();const tot=Math.max(1,dayN(g.start,g.end));const el=Math.max(0,Math.min(tot,dayN(g.start,t0)));return {tot,el,left:Math.max(0,dayN(t0,g.end)),frac:el/tot}}
@@ -1772,17 +1843,31 @@ function visPace(m){const tg=m.target;if(tg==null||tg===''||+tg===+m.start)retur
   if(tm.frac<.04)return {k:'info',l:'Recién empieza',pr};const r=pr/tm.frac;
   if(r>=.9)return {k:'ok',l:'Vas al ritmo',pr};if(r>=.6)return {k:'warn',l:'Un poco atrás',pr};return {k:'bad',l:'Muy atrás',pr}}
 function visGoalPace(g){const ms=S.vision.metrics.filter(m=>m.goalId===g.id&&m.target!=null&&m.target!=='');if(!ms.length)return null;const ps=ms.map(visPace);const rank={bad:0,warn:1,info:2,none:2,ok:3};return ps.sort((a,b)=>rank[a.k]-rank[b.k])[0]}
+function visGoalProg(g){const ms=S.vision.metrics.filter(m=>m.goalId===g.id&&m.target!=null&&m.target!==''&&+m.target!==+m.start);
+  if(ms.length){const a=ms.map(m=>Math.max(0,Math.min(1,(+m.current-+m.start)/(+m.target-+m.start))));return a.reduce((x,y)=>x+y,0)/a.length}
+  const mi=g.milestones||[];if(mi.length)return mi.filter(x=>x.done).length/mi.length;return null}
+function visAreaProg(a){const ps=S.vision.goals.filter(g=>g.areaId===a.id).map(visGoalProg).filter(p=>p!=null);return ps.length?ps.reduce((x,y)=>x+y,0)/ps.length:null}
 function visStreak(){const set=new Set(S.vision.checkins.map(c=>c.d));let d=new Date();if(!set.has(iso(d)))d.setDate(d.getDate()-1);let n=0;while(set.has(iso(d))){n++;d.setDate(d.getDate()-1)}return n}
 function visAllTasks(){const out=[];S.projects.forEach(p=>p.tasks.forEach(t=>out.push({p,t})));return out}
 function visDone(p,t){const sp=p.props.find(x=>x.id===p.statusPropId);if(!sp)return false;const o=sp.options.find(o=>o.id===t.props[sp.id]);return !!(o&&o.done)}
 const vDot=k=>`<span class="vdot ${k}"></span>`;
+function vRing(p,size,sw,label,fs){const r=(size-sw)/2,c=2*Math.PI*r,o=c*(1-(p==null?0:Math.max(0,Math.min(1,p))));const h=size/2;
+  return `<div class="vring" style="width:${size}px;height:${size}px"><svg width="${size}" height="${size}"><circle class="rb" cx="${h}" cy="${h}" r="${r}" fill="none" stroke-width="${sw}"/><circle class="rf" cx="${h}" cy="${h}" r="${r}" fill="none" stroke-width="${sw}" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${o.toFixed(1)}"/></svg><span style="font-size:${fs||Math.round(size/4.2)}px">${label!=null?label:(p==null?'–':Math.round(p*100)+'%')}</span></div>`}
+function vSpark(h){if(!h||h.length<2)return '';const v=h.slice(-12).map(x=>+x.v||0);const mn=Math.min(...v),mx=Math.max(...v),rg=mx-mn||1;const W=200,H=34;
+  const pts=v.map((y,i)=>`${(i/(v.length-1)*W).toFixed(1)},${(H-3-(y-mn)/rg*(H-6)).toFixed(1)}`).join(' ');
+  return `<svg class="vspark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline points="${pts}" fill="none" style="stroke:var(--c)" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
 function vVision(){visNorm();const v=S.vision;const t0=todayS();const name=(S.userName||'').split(' ')[0];
   const h=new Date().getHours();const hi=h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches';
   const today=v.checkins.find(c=>c.d===t0);const streak=visStreak();
+  const fg=visFocus();const fa=visAreaOf(fg);
   const prev=PREVIEW?`<div class="vprev">${ic('alert',14)} Vista previa: lo que cambies aquí se guarda solo en este navegador, no en tu cuenta.</div>`:'';
+  const focus=fg?(()=>{const p=visGoalProg(fg);const tm=visTime(fg);const ms=v.metrics.filter(m=>m.goalId===fg.id).slice(0,3);
+    return `<div class="vfocus" style="--c:${vCol(fa.color)}" data-a="pushM" data-m="goal" data-id="${fg.id}">${vRing(p,96,8)}<div style="min-width:0"><div class="vfk">${esc(fa.emoji)} Meta en foco · ${esc(hzL(fg.horizon))}</div><div class="vft">${esc(fg.title)}</div>
+      ${tm?`<div class="vmut">Día ${tm.el} de ${tm.tot} · quedan ${tm.left} días</div>`:''}
+      ${ms.length?`<div class="vfn">${ms.map(m=>`<div><b>${numF(m.current)}${m.target!=null&&m.target!==''?`<small class="vmut"> / ${numF(m.target)}</small>`:''}</b>${esc(m.name)}</div>`).join('')}</div>`:''}</div></div>`})():'';
   const hero=`<div class="vhero"><div class="vkick">${hi}${name?', '+esc(name):''} · ${new Date().toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'})}</div>
     <h2 class="vn" data-a="pushM" data-m="vis">${v.north?esc(v.north):'<span class="vph">¿Quién quieres ser en 3 años? Toca aquí y escríbelo.</span>'}</h2>
-    ${v.why?`<p class="vwhy">${esc(v.why)}</p>`:''}<button class="vbtn" data-a="pushM" data-m="vis">${ic('sparkle',14)}Editar mi visión</button></div>`;
+    ${v.why?`<p class="vwhy">${esc(v.why)}</p>`:''}<button class="vbtn sm" data-a="pushM" data-m="vis">${ic('sparkle',14)}Editar mi visión</button>${focus}</div>`;
   const E=U.visE||0;
   const check=today?`<div class="vglass vcheck done"><div class="vrow"><h3>Check-in de hoy</h3><span class="vstreak">🔥 ${streak} ${streak===1?'día':'días'} seguidos</span></div>
       <p class="vmut">Energía ${'●'.repeat(today.energy||0)}${'○'.repeat(5-(today.energy||0))}</p>${today.did?`<p><b>Hoy hice:</b> ${esc(today.did)}</p>`:''}${today.next?`<p><b>Mañana:</b> ${esc(today.next)}</p>`:''}
@@ -1792,23 +1877,34 @@ function vVision(){visNorm();const v=S.vision;const t0=todayS();const name=(S.us
       <div class="vlbl">¿Qué hiciste hoy por tu meta?</div><input class="vinp" id="visDid" data-i="visDid" value="${esc(U.visDid||'')}" placeholder="Ej: grabé 2 reels del kit">
       <div class="vlbl">¿Cuál es tu una acción de mañana?</div><input class="vinp" id="visNext" data-i="visNext" value="${esc(U.visNext||'')}" placeholder="Ej: publicar el reel EDITA">
       <button class="vbtn pri" data-a="visCheck">${ic('check',14)}Guardar check-in</button></div>`;
-  const goalCard=g=>{const tm=visTime(g);const pc=visGoalPace(g);const pr=S.projects.find(p=>p.id===g.projectId);
-    const linked=visAllTasks().filter(x=>x.t.goal===g.id);const open=linked.filter(x=>!visDone(x.p,x.t)).length;
-    return `<div class="vgoal" data-a="pushM" data-m="goal" data-id="${g.id}"><div class="vgt">${esc(g.title||'Sin título')}</div>
-      ${tm?`<div class="vmut">Día ${tm.el} de ${tm.tot} · quedan ${tm.left} días</div><div class="vbar thin"><i style="width:${Math.round(tm.frac*100)}%"></i></div>`:`<div class="vmut">${g.end?'Hasta '+fmtD(g.end):'Sin fecha final: toca para ponerla'}</div>`}
-      <div class="vmeta">${pc?`${vDot(pc.k)}${esc(pc.l)}`:''}${pr?`<span>${esc(pr.emoji)} ${esc(pr.name)}</span>`:''}${linked.length?`<span>${open} contenidos pendientes</span>`:''}</div></div>`};
-  const goals=`<div class="vsec"><div class="vsech"><h3>Mis metas</h3><button class="vbtn sm" data-a="visNewGoal">${ic('plus',14)}Meta</button></div>
-    ${v.seeded?`<p class="vmut vnote">Estas metas son un punto de partida con lo que me has contado. Tócalas para corregirlas, ponerles fecha o borrarlas.</p>`:''}
-    <div class="vcols">${HZ.map(([k,l])=>{const gs=v.goals.filter(g=>g.horizon===k);return `<div class="vcol"><div class="vhz">${l}</div>${gs.map(goalCard).join('')||`<button class="vempty" data-a="visNewGoal" data-h="${k}">+ ¿Dónde quieres estar en ${l}?</button>`}</div>`}).join('')}</div></div>`;
-  const metCard=m=>{const pc=visPace(m);const g=visGoal(m.goalId);const pct=pc.pr!=null?Math.max(0,Math.min(100,Math.round(pc.pr*100))):0;
-    return `<div class="vglass vmet" data-a="pushM" data-m="metric" data-id="${m.id}"><div class="vml">${esc(m.name)}</div>
+  const areas=`<div class="vsec"><div class="vsech"><h3>Mis áreas</h3><span class="vmut">Cada área tiene su color. Toca una para cambiarla.</span></div>
+    <div class="vareas">${v.areas.map(a=>{const n=v.goals.filter(g=>g.areaId===a.id).length;return `<div class="varea" style="--c:${vCol(a.color)}" data-a="pushM" data-m="area" data-id="${a.id}">${vRing(visAreaProg(a),74,7,null,16)}<div class="an">${esc(a.emoji)} ${esc(a.name)}</div><div class="am">${n} ${n===1?'meta':'metas'}</div></div>`}).join('')}<button class="varea add" data-a="visNewArea">${ic('plus',14)} Área</button></div></div>`;
+  const hz=U.visHz||'all';const bgs=v.goals.filter(g=>hz==='all'||g.horizon===hz);
+  const card=g=>{const a=visAreaOf(g);const p=visGoalProg(g);const tm=visTime(g);const pc=visGoalPace(g);const ph=vPhoto(g.photo);
+    const open=visAllTasks().filter(x=>x.t.goal===g.id&&!visDone(x.p,x.t)).length;
+    return `<div class="vcard" style="--c:${vCol(a.color)}" data-a="pushM" data-m="goal" data-id="${g.id}"><div class="vcov">${ph?`<img src="${esc(ph)}" alt="" loading="lazy">`:esc(a.emoji||'✨')}<span class="vtag">${esc(hzL(g.horizon))}</span>${vRing(p,52,5,null,12)}</div>
+      <div class="vcb"><div class="vgt">${esc(g.title||'Sin título')}</div><span class="varc"><i></i>${esc(a.name)}</span>
+      ${tm?`<div class="vbar thin"><i style="width:${Math.round(tm.frac*100)}%"></i></div><div class="vmut">Día ${tm.el} de ${tm.tot} · quedan ${tm.left}</div>`:`<div class="vmut" style="margin-top:8px">${g.end?'Hasta '+fmtD(g.end):'Sin fecha final'}</div>`}
+      ${pc||open?`<div class="vmeta" style="margin-top:6px">${pc?vDot(pc.k)+esc(pc.l):''}${open?`<span>${open} contenidos pendientes</span>`:''}</div>`:''}</div></div>`};
+  const board=`<div class="vsec"><div class="vsech"><h3>Mi vision board</h3><div class="vchips">${[['all','Todas'],...HZ].map(([k,l])=>`<button class="vchip ${hz===k?'on':''}" data-a="visHz" data-v="${k}">${l}</button>`).join('')}</div></div>
+    ${v.seeded?`<p class="vmut vnote">Estas metas son un punto de partida con lo que me has contado. Tócalas para corregirlas, ponerles tu foto o borrarlas.</p>`:''}
+    <div class="vboard">${bgs.map(card).join('')}<button class="vcard add" data-a="visNewGoal" data-h="${hz==='all'?'':hz}">${ic('plus',16)} Nueva meta</button></div></div>`;
+  const mg=visGoal(U.visMapG)||fg;
+  const map=mg?(()=>{const a=visAreaOf(mg);const mi=mg.milestones||[];const hereI=mi.findIndex(x=>!x.done);
+    return `<div class="vsec" style="--c:${vCol(a.color)}"><div class="vsech"><h3>El mapa del camino</h3><select class="vinp" data-c="visMapG">${v.goals.map(g=>`<option value="${g.id}" ${g.id===mg.id?'selected':''}>${esc(g.title)}</option>`).join('')}</select></div>
+      <div class="vglass"><div class="vmap"><div class="vpath">${mi.map((x,i)=>`<div class="vnode ${x.done?'done':''} ${i===hereI?'here':''}"><button class="vpin" data-a="visMs" data-g="${mg.id}" data-id="${x.id}" title="${x.done?'Marcar pendiente':'Marcar hecha'}">${x.done?ic('check',14):i+1}</button>${i===hereI?'<div class="vhere">Estás aquí</div>':''}<div class="vnt">${esc(x.t)}</div><button class="vx" data-a="visMsDel" data-g="${mg.id}" data-id="${x.id}" title="Quitar">${ic('x',11)}</button></div>`).join('')}
+        <div class="vnode flag ${mi.length&&hereI===-1?'done':''}"><div class="vpin">🏁</div>${mi.length&&hereI===-1?'<div class="vhere">¡Llegaste!</div>':''}<div class="vnt">${esc(mg.title)}</div></div></div></div>
+      ${mi.length?'':'<p class="vmut">Divide esta meta en etapas. Cada etapa que termines llena el camino.</p>'}
+      <div class="vadd"><input class="vinp" id="visMsIn" data-i="visMsIn" data-k="visMsEnter" value="${esc(U.visMsIn||'')}" placeholder="Nueva etapa, ej: página de venta lista"><button class="vbtn" data-a="visMsAdd">${ic('plus',14)}</button></div></div></div>`})():'';
+  const metCard=m=>{const pc=visPace(m);const g=visGoal(m.goalId);const a=visAreaOf(g);const pct=pc.pr!=null?Math.max(0,Math.min(100,Math.round(pc.pr*100))):0;
+    return `<div class="vglass vmet" style="--c:${vCol(a.color)}" data-a="pushM" data-m="metric" data-id="${m.id}"><div class="vml">${esc(m.name)}</div>
       <div class="vmv">${numF(m.current)}<small>${m.target!=null&&m.target!==''?' / '+numF(m.target):''} ${esc(m.unit||'')}</small></div>
-      <div class="vbar"><i style="width:${pct}%"></i></div><div class="vmeta">${vDot(pc.k)}${esc(pc.l)}${g?`<span>${esc(g.title)}</span>`:''}</div></div>`};
+      ${vSpark(m.hist)}<div class="vbar"><i style="width:${pct}%"></i></div><div class="vmeta">${vDot(pc.k)}${esc(pc.l)}${g?`<span>${esc(a.emoji)} ${esc(g.title)}</span>`:''}</div></div>`};
   const mets=`<div class="vsec"><div class="vsech"><h3>Mis números</h3><button class="vbtn sm" data-a="visNewMetric">${ic('plus',14)}Número</button></div>
     <div class="vgrid">${v.metrics.map(metCard).join('')||'<p class="vmut">Agrega los números que te dicen si avanzas.</p>'}</div></div>`;
   const st=v.week.steps;const gOpts=sel=>`<option value="">Sin meta</option>`+v.goals.map(g=>`<option value="${g.id}" ${sel===g.id?'selected':''}>${esc(g.title)}</option>`).join('');
   const week=`<div class="vglass"><div class="vrow"><h3>El camino de esta semana</h3><span class="vmut">${st.filter(s=>s.done).length}/${st.length} hechos</span></div>
-    ${st.map(s=>{const g=visGoal(s.goalId);return `<div class="vstep ${s.done?'done':''}"><button class="vck" data-a="visStep" data-id="${s.id}">${s.done?ic('check',13):''}</button><div class="vsx"><div>${esc(s.t)}</div>${g||s.carried?`<div class="vmut">${g?esc(g.title):''}${s.carried?(g?' · ':'')+'viene de la semana pasada':''}</div>`:''}</div><button class="vx" data-a="visStepDel" data-id="${s.id}" title="Quitar">${ic('x',13)}</button></div>`}).join('')||'<p class="vmut">Elige 3 pasos que te acerquen a tus metas esta semana.</p>'}
+    ${st.map(s=>{const g=visGoal(s.goalId);return `<div class="vstep ${s.done?'done':''}" style="--c:${g?vCol(visAreaOf(g).color):'#ffffff'}"><button class="vck" data-a="visStep" data-id="${s.id}">${s.done?ic('check',13):''}</button><div class="vsx"><div>${esc(s.t)}</div>${g||s.carried?`<div class="vmut">${g?esc(g.title):''}${s.carried?(g?' · ':'')+'viene de la semana pasada':''}</div>`:''}</div><button class="vx" data-a="visStepDel" data-id="${s.id}" title="Quitar">${ic('x',13)}</button></div>`}).join('')||'<p class="vmut">Elige 3 pasos que te acerquen a tus metas esta semana.</p>'}
     ${st.length>=3?'<p class="vmut vnote">Con 3 pasos basta. Mejor terminarlos que sumar más.</p>':''}
     <div class="vadd"><input class="vinp" id="visStepIn" data-i="visStepIn" data-k="visStepEnter" value="${esc(U.visStepIn||'')}" placeholder="Nuevo paso de la semana"><select class="vinp" data-c="visStepGoal">${gOpts(U.visStepGoal||'')}</select><button class="vbtn" data-a="visStepAdd">${ic('plus',14)}</button></div></div>`;
   const wk0=v.week.start,wk1=iso(new Date(parseD(wk0).getTime()+6*864e5));
@@ -1816,23 +1912,37 @@ function vVision(){visNorm();const v=S.vision;const t0=todayS();const name=(S.us
   const up=visAllTasks().filter(x=>x.t.goal&&!visDone(x.p,x.t)).sort((a,b)=>byDate(a.t,b.t)).slice(0,5);
   const cont=`<div class="vglass"><div class="vrow"><h3>Contenido que empuja tus metas</h3></div>
     <div class="vbig">${wkG.length}<small> de ${wkT.length} piezas de esta semana van a una meta</small></div>
-    ${up.map(x=>`<div class="vtask" data-a="visTask" data-p="${x.p.id}" data-id="${x.t.id}"><span>${esc(x.t.title||'Sin título')}</span><span class="vmut">${x.t.date?fmtD(x.t.date):''}</span></div>`).join('')||'<p class="vmut">Abre un contenido y elige su Meta para conectarlo aquí.</p>'}</div>`;
+    ${up.map(x=>{const a=visAreaOf(visGoal(x.t.goal));return `<div class="vtask" data-a="visTask" data-p="${x.p.id}" data-id="${x.t.id}"><span>${esc(a.emoji)} ${esc(x.t.title||'Sin título')}</span><span class="vmut">${x.t.date?fmtD(x.t.date):''}</span></div>`}).join('')||'<p class="vmut">Abre un contenido y elige su Meta para conectarlo aquí.</p>'}</div>`;
   const wins=`<div class="vglass"><div class="vrow"><h3>Victorias recientes</h3></div>
     ${v.wins.slice().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,6).map(w=>`<div class="vwin"><span>🏆 ${esc(w.t)}</span><span class="vmut">${fmtD(w.d)}<button class="vx" data-a="visWinDel" data-id="${w.id}" title="Quitar">${ic('x',12)}</button></span></div>`).join('')||'<p class="vmut">Anota cada logro, por pequeño que sea. Te servirá en los días flojos.</p>'}
     <div class="vadd"><input class="vinp" id="visWinIn" data-i="visWinIn" data-k="visWinEnter" value="${esc(U.visWinIn||'')}" placeholder="Ej: primera venta del kit"><button class="vbtn" data-a="visWinAdd">${ic('plus',14)}</button></div></div>`;
-  return `<div class="vis">${prev}<div class="vtop">${hero}${check}</div>${goals}${mets}<div class="vgrid2">${week}${cont}</div>${wins}</div>`}
+  return `<div class="vis" style="--fc:${vCol(fa.color)}">${prev}<div class="vtop">${hero}${check}</div>${areas}${board}${map}${mets}<div class="vgrid2">${week}${cont}</div>${wins}</div>`}
 function mVis(){const v=S.vision;return `<div class="modal"><div class="mhead"><h3>Mi visión</h3><button class="btn ghost sm icon" data-a="closeM" title="Cerrar">${ic('x')}</button></div>
   <div class="field"><label>Mi estrella del norte</label><textarea class="inp" id="visNorth" rows="3" placeholder="Ej: En 3 años vivo de mi marca personal y mis productos, con tiempo para mi familia.">${esc(v.north)}</textarea></div>
   <div class="field"><label>¿Por qué lo quiero?</label><textarea class="inp" id="visWhy" rows="3" placeholder="Lo que te mueve cuando baja la motivación.">${esc(v.why)}</textarea></div>
   <div class="mfoot"><span></span><button class="btn pri" data-a="visSave">Guardar</button></div></div>`}
-function mGoal(m){const g=m.id?visGoal(m.id):null;const x=g||{title:'',horizon:m.h||'1y',start:todayS(),end:'',projectId:''};
+const gKey=g=>g?g.id:'new';
+const gPhotoNow=g=>U.gPhotoFor===gKey(g)&&U.gPhoto!==undefined?U.gPhoto:(g?g.photo:'');
+function mGoal(m){const g=m.id?visGoal(m.id):null;const x=g||{title:'',horizon:m.h||'1y',start:todayS(),end:'',projectId:'',areaId:''};
+  if(!g&&U.gPhotoFor!=='new'){U.gPhoto=undefined}const ph=vPhoto(gPhotoNow(g));const k=gKey(g);
   return `<div class="modal"><div class="mhead"><h3>${g?'Editar meta':'Nueva meta'}</h3><button class="btn ghost sm icon" data-a="closeM" title="Cerrar">${ic('x')}</button></div>
   <div class="field"><label>Meta</label><input class="inp" id="gTitle" value="${esc(x.title)}" placeholder="Ej: Vender 50 kits"></div>
-  <div class="field"><label>Horizonte</label><select class="inp" id="gHz">${HZ.map(([k,l])=>`<option value="${k}" ${x.horizon===k?'selected':''}>${l}</option>`).join('')}</select></div>
+  <div class="field"><label>Foto de lo que quieres lograr</label><div class="vphoto" id="gPhotoBox">${ph?'':'Sin foto'}<img id="gPhotoImg" alt="" src="${esc(ph)}" style="${ph?'':'display:none;'}width:100%;height:100%;object-fit:cover;border-radius:14px"></div>
+    <input type="file" class="inp" accept="image/*" data-c="gPhotoFile" data-id="${k}"><input class="inp" id="gPhotoUrl" data-i="gPhotoUrl" data-id="${k}" style="margin-top:6px" placeholder="O pega el enlace de una imagen (https://...)" value="${ph&&!ph.startsWith('data:')?esc(ph):''}">
+    <button class="btn ghost sm" data-a="gPhotoDel" data-id="${k}" style="margin-top:6px">Quitar foto</button></div>
+  <div class="field"><label>Área</label><select class="inp" id="gArea"><option value="">Sin área</option>${S.vision.areas.map(a=>`<option value="${a.id}" ${x.areaId===a.id?'selected':''}>${esc(a.emoji)} ${esc(a.name)}</option>`).join('')}</select></div>
+  <div class="field"><label>Horizonte</label><select class="inp" id="gHz">${HZ.map(([k2,l])=>`<option value="${k2}" ${x.horizon===k2?'selected':''}>${l}</option>`).join('')}</select></div>
   <div class="field"><label>Empieza</label><input class="inp" type="date" id="gStart" value="${esc(x.start)}"></div>
   <div class="field"><label>Fecha final</label><input class="inp" type="date" id="gEnd" value="${esc(x.end)}"></div>
-  <div class="field"><label>Área (proyecto) que la empuja</label><select class="inp" id="gProj"><option value="">Ninguna</option>${S.projects.map(p=>`<option value="${p.id}" ${x.projectId===p.id?'selected':''}>${esc(p.emoji)} ${esc(p.name)}</option>`).join('')}</select></div>
+  <div class="field"><label><input type="checkbox" id="gFocus" ${g&&visFocus()===g?'checked':''}> Poner esta meta en foco arriba</label></div>
+  <div class="field"><label>Proyecto de contenido que la empuja</label><select class="inp" id="gProj"><option value="">Ninguno</option>${S.projects.map(p=>`<option value="${p.id}" ${x.projectId===p.id?'selected':''}>${esc(p.emoji)} ${esc(p.name)}</option>`).join('')}</select></div>
   <div class="mfoot">${g?`<button class="btn danger" data-a="visGoalDel" data-id="${g.id}">Eliminar</button>`:'<span></span>'}<button class="btn pri" data-a="visGoalSave" data-id="${g?g.id:''}">${g?'Guardar':'Crear meta'}</button></div></div>`}
+function mArea(m){const a=m.id?visArea(m.id):null;const x=a||{name:'',emoji:'⭐',color:VCOLORS[(S.vision.areas.length)%VCOLORS.length]};const col=vCol(x.color);
+  return `<div class="modal"><div class="mhead"><h3>${a?'Editar área':'Nueva área'}</h3><button class="btn ghost sm icon" data-a="closeM" title="Cerrar">${ic('x')}</button></div>
+  <div class="field"><label>Nombre</label><input class="inp" id="aName" value="${esc(x.name)}" placeholder="Ej: Salud"></div>
+  <div class="field"><label>Emoji</label><input class="inp" id="aEmoji" value="${esc(x.emoji)}" maxlength="4" style="width:90px"></div>
+  <div class="field"><label>Color</label><div class="vsw">${VCOLORS.map(c=>`<button style="background:${c}" class="${c===col?'on':''}" data-a="visAreaColor" data-v="${c}" title="${c}"></button>`).join('')}<input type="color" id="aColor" data-i="aColor" value="${col.length===7?col:'#a78bfa'}" style="width:40px;height:30px;border:0;background:none;padding:0"></div></div>
+  <div class="mfoot">${a?`<button class="btn danger" data-a="visAreaDel" data-id="${a.id}">Eliminar</button>`:'<span></span>'}<button class="btn pri" data-a="visAreaSave" data-id="${a?a.id:''}">${a?'Guardar':'Crear área'}</button></div></div>`}
 function mMetric(m){const x=m.id?visMetric(m.id):null;const y=x||{name:'',unit:'',start:0,target:'',current:0,goalId:'',hist:[]};
   const hist=(y.hist||[]).slice(-6).reverse();
   return `<div class="modal"><div class="mhead"><h3>${x?esc(y.name):'Nuevo número'}</h3><button class="btn ghost sm icon" data-a="closeM" title="Cerrar">${ic('x')}</button></div>
@@ -1846,16 +1956,34 @@ function mMetric(m){const x=m.id?visMetric(m.id):null;const y=x||{name:'',unit:'
   ${hist.length?`<div class="field"><label>Últimos registros</label>${hist.map(h=>`<div class="muted">${fmtD(h.d)}: ${numF(h.v)} ${esc(y.unit)}</div>`).join('')}</div>`:''}
   <div class="mfoot">${x?`<button class="btn danger" data-a="visMetDel" data-id="${x.id}">Eliminar</button>`:'<span></span>'}<button class="btn pri" data-a="visMetSave" data-id="${x?x.id:''}">${x?'Guardar':'Crear'}</button></div></div>`}
 const vnum=id=>{const s=($(id)||{}).value;return s===''||s==null?null:+s};
+function visShowPhoto(p){const i=$('#gPhotoImg'),b=$('#gPhotoBox');if(!i||!b)return;const ok=vPhoto(p);i.src=ok||'';i.style.display=ok?'':'none';if(b.firstChild&&b.firstChild.nodeType===3)b.firstChild.textContent=ok?'':'Sin foto'}
+function visImg(file,cb){if(!file||!/^image\//.test(file.type)){toast('Elige una imagen');return}const r=new FileReader();r.onload=()=>{const im=new Image();
+  im.onload=()=>{const M=640;const k=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);cb(c.toDataURL('image/jpeg',.72))};
+  im.onerror=()=>toast('No pude leer esa imagen');im.src=r.result};r.readAsDataURL(file)}
+function visMsGoal(el){return visGoal(el&&el.dataset&&el.dataset.g)||visGoal(U.visMapG)||visFocus()}
 Object.assign(A,{
   visE(el){U.visE=+el.dataset.v;renderApp()},
   visCheck(){const v=S.vision;const d=todayS();const did=(U.visDid||'').trim(),next=(U.visNext||'').trim();if(!U.visE&&!did){toast('Elige tu energía o escribe qué hiciste hoy');return}
     v.checkins=v.checkins.filter(c=>c.d!==d);v.checkins.push({d,energy:U.visE||0,did,next});U.visE=0;U.visDid='';U.visNext='';save();renderApp();toast('Check-in guardado. Racha: '+visStreak())},
   visCheckEdit(){const v=S.vision;const d=todayS();const c=v.checkins.find(c=>c.d===d);if(c){U.visE=c.energy;U.visDid=c.did;U.visNext=c.next}v.checkins=v.checkins.filter(c=>c.d!==d);save();renderApp()},
   visSave(){const v=S.vision;v.north=$('#visNorth').value.trim();v.why=$('#visWhy').value.trim();save();closeM();renderApp()},
-  visNewGoal(el){openM({m:'goal',h:el.dataset.h||''});setTimeout(()=>{const n=$('#gTitle');n&&n.focus()},20)},
-  visGoalSave(el){const t=$('#gTitle').value.trim();if(!t){$('#gTitle').focus();return}const d={title:t,horizon:$('#gHz').value,start:$('#gStart').value,end:$('#gEnd').value,projectId:$('#gProj').value};
-    const g=el.dataset.id&&visGoal(el.dataset.id);if(g)Object.assign(g,d);else S.vision.goals.push(Object.assign({id:uid()},d));S.vision.seeded=false;save();closeM();renderApp()},
-  visGoalDel(el){if(!confirm('¿Eliminar esta meta? Sus números y contenidos quedarán sin meta.'))return;const id=el.dataset.id;const v=S.vision;v.goals=v.goals.filter(g=>g.id!==id);v.metrics.forEach(m=>{if(m.goalId===id)m.goalId=''});v.week.steps.forEach(s=>{if(s.goalId===id)s.goalId=''});S.projects.forEach(p=>p.tasks.forEach(t=>{if(t.goal===id)t.goal=null}));save();closeM();renderApp()},
+  visHz(el){U.visHz=el.dataset.v;renderApp()},
+  visNewGoal(el){U.gPhotoFor='new';U.gPhoto=undefined;openM({m:'goal',h:el.dataset.h||''});setTimeout(()=>{const n=$('#gTitle');n&&n.focus()},20)},
+  gPhotoDel(el){U.gPhotoFor=el.dataset.id;U.gPhoto='';const u=$('#gPhotoUrl');if(u)u.value='';visShowPhoto('')},
+  visGoalSave(el){const t=$('#gTitle').value.trim();if(!t){$('#gTitle').focus();return}let g=el.dataset.id&&visGoal(el.dataset.id);const photo=vPhoto(gPhotoNow(g||null));
+    const d={title:t,horizon:$('#gHz').value,start:$('#gStart').value,end:$('#gEnd').value,projectId:$('#gProj').value,areaId:$('#gArea').value,photo};
+    if(g)Object.assign(g,d);else{g=Object.assign({id:uid(),milestones:[]},d);S.vision.goals.push(g)}
+    const f=$('#gFocus');if(f&&f.checked)S.vision.focus=g.id;else if(f&&!f.checked&&S.vision.focus===g.id)S.vision.focus='';
+    U.gPhoto=undefined;U.gPhotoFor=null;S.vision.seeded=false;save();closeM();renderApp()},
+  visGoalDel(el){if(!confirm('¿Eliminar esta meta? Sus números y contenidos quedarán sin meta.'))return;const id=el.dataset.id;const v=S.vision;v.goals=v.goals.filter(g=>g.id!==id);if(v.focus===id)v.focus='';v.metrics.forEach(m=>{if(m.goalId===id)m.goalId=''});v.week.steps.forEach(s=>{if(s.goalId===id)s.goalId=''});S.projects.forEach(p=>p.tasks.forEach(t=>{if(t.goal===id)t.goal=null}));save();closeM();renderApp()},
+  visNewArea(){openM({m:'area'});setTimeout(()=>{const n=$('#aName');n&&n.focus()},20)},
+  visAreaColor(el){const c=el.dataset.v;const i=$('#aColor');if(i)i.value=c;document.querySelectorAll('.vsw button').forEach(b=>b.classList.toggle('on',b.dataset.v===c))},
+  visAreaSave(el){const n=$('#aName').value.trim();if(!n){$('#aName').focus();return}const d={name:n,emoji:$('#aEmoji').value.trim()||'⭐',color:vCol($('#aColor').value)};
+    const a=el.dataset.id&&visArea(el.dataset.id);if(a)Object.assign(a,d);else S.vision.areas.push(Object.assign({id:uid()},d));save();closeM();renderApp()},
+  visAreaDel(el){if(!confirm('¿Eliminar esta área? Sus metas quedarán sin área.'))return;const id=el.dataset.id;S.vision.areas=S.vision.areas.filter(a=>a.id!==id);S.vision.goals.forEach(g=>{if(g.areaId===id)g.areaId=''});save();closeM();renderApp()},
+  visMs(el){const g=visMsGoal(el);const x=g&&g.milestones.find(x=>x.id===el.dataset.id);if(!x)return;x.done=!x.done;save();renderApp();if(x.done)toast(g.milestones.every(y=>y.done)?'🏁 ¡Terminaste el camino!':'Etapa lista. Avanzaste en el mapa')},
+  visMsDel(el){const g=visMsGoal(el);if(!g)return;g.milestones=g.milestones.filter(x=>x.id!==el.dataset.id);save();renderApp()},
+  visMsAdd(){const t=(U.visMsIn||'').trim();const g=visMsGoal(null);if(!t||!g){const n=$('#visMsIn');n&&n.focus();return}g.milestones.push(vMs(t));U.visMsIn='';save();renderApp();const n=$('#visMsIn');n&&n.focus()},
   visNewMetric(){openM({m:'metric'});setTimeout(()=>{const n=$('#mName');n&&n.focus()},20)},
   visMetSave(el){const n=$('#mName').value.trim();if(!n){$('#mName').focus();return}const cur=vnum('#mCur')||0;
     const d={name:n,unit:$('#mUnit').value.trim(),start:vnum('#mStart')||0,target:vnum('#mTarget'),goalId:$('#mGoal').value};
@@ -1870,9 +1998,12 @@ Object.assign(A,{
   visWinDel(el){S.vision.wins=S.vision.wins.filter(w=>w.id!==el.dataset.id);save();renderApp()},
   visTask(el){S.cur=el.dataset.p;navSave();renderApp();openM({m:'task',id:el.dataset.id})}
 });
-Object.assign(C,{visStepGoal(el){U.visStepGoal=el.value},tGoal(el){T().goal=el.value||null;save();renderModal();renderApp()}});
-Object.assign(I,{visDid(el){U.visDid=el.value},visNext(el){U.visNext=el.value},visStepIn(el){U.visStepIn=el.value},visWinIn(el){U.visWinIn=el.value}});
-Object.assign(K,{visStepEnter(){A.visStepAdd()},visWinEnter(){A.visWinAdd()}});
+Object.assign(C,{visStepGoal(el){U.visStepGoal=el.value},visMapG(el){U.visMapG=el.value;renderApp()},tGoal(el){T().goal=el.value||null;save();renderModal();renderApp()},
+  gPhotoFile(el){const f=el.files&&el.files[0];const k=el.dataset.id;visImg(f,data=>{U.gPhotoFor=k;U.gPhoto=data;const u=$('#gPhotoUrl');if(u)u.value='';visShowPhoto(data)})}});
+Object.assign(I,{visDid(el){U.visDid=el.value},visNext(el){U.visNext=el.value},visStepIn(el){U.visStepIn=el.value},visWinIn(el){U.visWinIn=el.value},visMsIn(el){U.visMsIn=el.value},
+  gPhotoUrl(el){const u=el.value.trim();if(!u||vPhoto(u)){U.gPhotoFor=el.dataset.id;U.gPhoto=u;visShowPhoto(u)}},
+  aColor(el){document.querySelectorAll('.vsw button').forEach(b=>b.classList.toggle('on',b.dataset.v===el.value))}});
+Object.assign(K,{visStepEnter(){A.visStepAdd()},visWinEnter(){A.visWinAdd()},visMsEnter(){A.visMsAdd()}});
 
 boot();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
