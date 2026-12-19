@@ -147,6 +147,7 @@ select.inp{padding:7px 10px}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none;display:inline-block}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
 .board{display:flex;gap:16px;align-items:flex-start;overflow-x:auto;padding-bottom:24px}
+.flowseg{display:inline-flex;gap:4px;flex:none}.flowseg .btn{gap:6px;white-space:nowrap}.flowseg .dot{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block}
 .col{width:290px;flex:none;border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:8px;background:color-mix(in srgb,var(--line) 32%,transparent);transition:background .15s}
 .col.over{background:var(--accentSoft);outline:2px dashed var(--accent);outline-offset:-2px}
 .colh{display:flex;align-items:center;gap:8px;padding:6px 6px 4px;font-weight:700;font-size:13px}
@@ -1004,15 +1005,21 @@ function card(t){const p=P();const pil=pillar(t.pillar);
   <div class="tt">${esc(t.title||'Sin título')}</div>${chips?`<div class="chips">${chips}</div>`:''}
   ${meta?`<div class="meta">${meta}</div>`:''}</div>`}
 function ensureOrder(p){const miss=p.tasks.filter(t=>typeof t.order!=='number');if(!miss.length)return;let m=Math.max(0,...p.tasks.filter(t=>typeof t.order==='number').map(t=>t.order));miss.sort(byDate).forEach(t=>{t.order=++m});save()}
-function vBoard(){const p=P();ensureOrder(p);const all=filtered();const ts=all.filter(t=>!isDone(t));const nPub=all.length-ts.length;const sp=prop(p.statusPropId);const doneO=sp?sp.options.find(o=>o.done):null;const groupable=p.props.filter(x=>x.type==='select');
+function boardFlows(p){return !allPOn()&&Array.isArray(p.flows)?p.flows.filter(f=>f&&Array.isArray(f.stages)&&f.stages.length):[]}
+function curFlow(p){const fl=boardFlows(p);return fl.find(f=>f.id===p.boardFlow)||null}
+function inFlow(p,F,t){return t.flow?t.flow===F.id:F.stages.includes(t.props[p.statusPropId])}
+function flowSel(p){const fl=boardFlows(p);if(!fl.length)return '';const cur=curFlow(p);
+  return `<span class="muted tlab" style="margin-left:8px">Ver</span><span class="flowseg">${[{id:'',name:'Todo'},...fl].map(f=>`<button class="btn sm ${(cur?cur.id:'')===f.id?'':'ghost'}" data-a="boardFlow" data-v="${f.id}">${f.color?`<span class="dot" style="--c:${f.color}"></span>`:''}${esc(f.name)}</button>`).join('')}</span>`}
+function vBoard(){const p=P();ensureOrder(p);const F=curFlow(p);let all=filtered();if(F)all=all.filter(t=>inFlow(p,F,t));const ts=all.filter(t=>!isDone(t));const nPub=all.length-ts.length;const sp=prop(p.statusPropId);const doneO=sp?sp.options.find(o=>o.done):null;const groupable=p.props.filter(x=>x.type==='select');
   let g=p.boardGroup;if(g!=='__pillar'&&!prop(g)){g=p.boardGroup=(groupable[0]||{}).id||'__pillar'}
   const sel=`<span class="muted tlab" style="margin-left:8px">Columnas por</span><select class="inp" data-c="groupBy">${groupable.map(x=>`<option value="${x.id}" ${g===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}<option value="__pillar" ${g==='__pillar'?'selected':''}>Pilar</option></select>`+colorSel();
+  const fsel=flowSel(p);
   let cols;
   if(g==='__pillar'){cols=p.pillars.map(x=>({id:x.id,label:x.name,color:x.color}));const valid=new Set(cols.map(c=>c.id));cols.forEach(c=>c.items=ts.filter(t=>t.pillar===c.id));cols.push({id:'',label:'Sin pilar',color:'#94a3b8',items:ts.filter(t=>!valid.has(t.pillar))})}
-  else{const gp=prop(g);const valid=new Set(gp.options.map(o=>o.id));cols=gp.options.filter(o=>!(gp.id===p.statusPropId&&o.done)).map(o=>({id:o.id,label:o.label,color:o.color,items:ts.filter(t=>t.props[gp.id]===o.id)}));cols.push({id:'',label:'Sin '+gp.name.toLowerCase(),color:'#94a3b8',items:ts.filter(t=>!valid.has(t.props[gp.id]))})}
+  else{const gp=prop(g);const valid=new Set(gp.options.map(o=>o.id));const byF=F&&gp.id===p.statusPropId;cols=gp.options.filter(o=>!(gp.id===p.statusPropId&&o.done)&&!(byF&&!F.stages.includes(o.id))).sort((a,b)=>byF?F.stages.indexOf(a.id)-F.stages.indexOf(b.id):0).map(o=>({id:o.id,label:o.label,color:o.color,items:ts.filter(t=>t.props[gp.id]===o.id)}));cols.push({id:'',label:'Sin '+gp.name.toLowerCase(),color:'#94a3b8',items:ts.filter(t=>!valid.has(t.props[gp.id]))})}
   if(!cols[cols.length-1].items.length)cols.pop();
   const nav=`<div class="colnav">${cols.map((c,i)=>`<button data-a="colGo" data-i="${i}" class="${i===(U.colI||0)?'on':''}"><span class="dot" style="--c:${c.color}"></span>${esc(c.label)}<span class="n">${c.items.length}</span></button>`).join('')}</div>`;
-  return filterBar(sel)+nav+`<div class="board ${U.selT.size?'selecting':''}">${cols.map(c=>`<div class="col" data-drop="col" data-p="${g}" data-val="${c.id}">
+  return filterBar(fsel+sel)+nav+`<div class="board ${U.selT.size?'selecting':''}">${cols.map(c=>`<div class="col" data-drop="col" data-p="${g}" data-val="${c.id}">
    <div class="colh"><span class="dot" style="--c:${c.color}"></span>${esc(c.label)}<span class="n">${c.items.length}</span><span class="grow"></span><button class="btn ghost sm icon" data-a="newTask" data-p="${g}" data-v="${c.id}" title="Añadir">${ic('plus',14)}</button></div>
    ${c.items.sort((a,b)=>a.order-b.order).map(card).join('')}
    <button class="addcard" data-a="newTask" data-p="${g}" data-v="${c.id}">${ic('plus',14)} Añadir contenido</button></div>`).join('')}
@@ -1500,6 +1507,7 @@ const A={
   newTask(el){const p=P();const t=blankTask();const d=el.dataset;if(d.date)t.date=d.date;
     if(d.p){if(d.p==='__pillar')t.pillar=d.v||null;else t.props[d.p]=d.v||null}
     if(!d.p&&U.f.startsWith('pil:'))t.pillar=U.f.slice(4);
+    if(S.view==='board'){const F=curFlow(p);if(F)t.flow=F.id}
     p.tasks.push(t);save();renderApp();openM({m:'task',id:t.id});setTimeout(()=>{const n=$('#tTitle');n&&n.focus()},20)},
   openTask(el,e){if(el.classList.contains('tcard')&&(U.selT.size||(e&&(e.ctrlKey||e.metaKey||e.shiftKey)))){A.tSel(el);return}openM({m:'task',id:el.dataset.id})},
   tSel(el){const id=el.dataset.id;if(U.selT.has(id))U.selT.delete(id);else U.selT.add(id);renderApp()},
@@ -1793,6 +1801,7 @@ Object.assign(A,{
   tbCol(el){const tb=el.closest('.blk').querySelector('table');const rows=[...tb.rows];if(+el.dataset.d>0)rows.forEach((r,i)=>{const c=document.createElement(i===0?'th':'td');c.textContent=i===0?'Columna':'';r.appendChild(c)});else if(rows[0].cells.length>1)rows.forEach(r=>r.lastElementChild.remove());pgSave()}
 });
 
+A.boardFlow=function(el){const p=P();p.boardFlow=el.dataset.v||'';U.colI=0;U.selT.clear();save();renderApp();const b=$('.board');if(b)b.scrollLeft=0};
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const ah=e.target.closest('a[href]');if(ah&&ah.getAttribute('href')!=='#')return;if(ah)e.preventDefault();const f=A[el.dataset.a];if(f)f(el,e)});
 document.addEventListener('change',e=>{const el=e.target.closest('[data-c]');if(el&&C[el.dataset.c])C[el.dataset.c](el,e)});
 document.addEventListener('input',e=>{const el=e.target.closest('[data-i]');if(el&&I[el.dataset.i])I[el.dataset.i](el,e)});
